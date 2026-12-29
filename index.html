@@ -95,7 +95,7 @@
       <nav class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 self-start md:self-auto w-full md:w-auto">
         <button id="tabBtnQuiz" onclick="switchTab('quiz')"
           class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md">
-          📝 מבחן אמריקאי (30 שאלות)
+          📝 מבחן אמריקאי (35 שאלות)
         </button>
         <button id="tabBtnParts" onclick="switchTab('parts')"
           class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white">
@@ -111,10 +111,10 @@
     <!-- ==================== TAB 1: MULTIPLE CHOICE QUIZ ==================== -->
     <section id="sectionQuiz" class="space-y-6 fade-in">
 
-      <!-- Category Filter Pills & Settings Bar -->
+      <!-- Source Filter Bar & Settings -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">סינון לפי נושא:</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">בחר מקור שאלות:</span>
           <div class="flex flex-wrap items-center gap-2">
             <!-- Shuffle Toggle -->
             <button id="btnShuffle" onclick="toggleShuffle()"
@@ -136,15 +136,15 @@
           </div>
         </div>
 
-        <!-- Category Pills -->
-        <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+        <!-- 3 Source Filter Mode Buttons -->
+        <div id="sourceFilterBar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
       <!-- Progress & Live Stats Bar -->
       <div id="statsBar" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-4 text-sm">
           <span class="font-bold text-white">
-            שאלה <span id="qCurrentNum" class="text-sky-400">1</span> מתוך <span id="qTotalNum">30</span>
+            שאלה <span id="qCurrentNum" class="text-sky-400">1</span> מתוך <span id="qTotalNum">23</span>
           </span>
           <span class="text-slate-600">|</span>
           <span id="liveScoreContainer" class="text-slate-300">
@@ -314,203 +314,17 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     // =========================================================================
-    // 1. FALLBACK TECHNICAL SVG DIAGRAMS (Used seamlessly if PNG is not uploaded)
-    // =========================================================================
-    function getFallbackSVG(imagePath) {
-      const svgs = {
-        'images/curve_bcd.png': `
-          <svg viewBox="0 0 460 300" class="w-full max-w-md h-auto rounded-lg bg-slate-900 border border-slate-700">
-            <rect width="460" height="300" fill="#0f172a"/>
-            <!-- Grid -->
-            <g stroke="#1e293b" stroke-width="1">
-              <line x1="60" y1="40" x2="430" y2="40"/><line x1="60" y1="85" x2="430" y2="85"/>
-              <line x1="60" y1="130" x2="430" y2="130"/><line x1="60" y1="175" x2="430" y2="175"/>
-              <line x1="60" y1="220" x2="430" y2="220"/>
-              <line x1="120" y1="25" x2="120" y2="260"/><line x1="190" y1="25" x2="190" y2="260"/>
-              <line x1="260" y1="25" x2="260" y2="260"/><line x1="330" y1="25" x2="330" y2="260"/>
-              <line x1="400" y1="25" x2="400" y2="260"/>
-            </g>
-            <!-- Axes -->
-            <line x1="60" y1="20" x2="60" y2="260" stroke="#94a3b8" stroke-width="2"/>
-            <line x1="60" y1="260" x2="440" y2="260" stroke="#94a3b8" stroke-width="2"/>
-            <!-- Thermal Band -->
-            <path d="M 85 25 Q 105 110 155 155 L 155 180 Q 100 130 78 25 Z" fill="#22c55e" fill-opacity="0.35" stroke="#4ade80" stroke-width="1.5"/>
-            <!-- B Band (3-5 In) -->
-            <path d="M 155 155 L 155 245 L 205 245 L 205 170 Z" fill="#38bdf8" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.5"/>
-            <!-- C Band (5-10 In) -->
-            <path d="M 205 170 L 205 245 L 275 245 L 275 185 Z" fill="#a855f7" fill-opacity="0.35" stroke="#c084fc" stroke-width="1.5"/>
-            <!-- D Band (10-20 In) -->
-            <path d="M 275 185 L 275 245 L 350 245 L 350 195 Z" fill="#f59e0b" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.5"/>
-            <!-- Instantaneous tail -->
-            <line x1="155" y1="245" x2="425" y2="245" stroke="#e2e8f0" stroke-width="2"/>
-            <!-- Labels -->
-            <text x="180" y="220" fill="#7dd3fc" font-size="18" font-weight="bold" text-anchor="middle">B</text>
-            <text x="240" y="220" fill="#d8b4fe" font-size="18" font-weight="bold" text-anchor="middle">C</text>
-            <text x="312" y="220" fill="#fcd34d" font-size="18" font-weight="bold" text-anchor="middle">D</text>
-            <text x="230" y="65" fill="#4ade80" font-size="13" font-weight="bold">הגנה תרמית (Thermal Trigger)</text>
-            <text x="275" y="135" fill="#f8fafc" font-size="13" font-weight="bold">הגנה מגנטית (Magnetic)</text>
-            <text x="250" y="288" fill="#cbd5e1" font-size="12" text-anchor="middle">כופל זרם נקוב (× In): B: 3–5 | C: 5–10 | D: 10–20</text>
-            <text x="18" y="145" fill="#cbd5e1" font-size="12" transform="rotate(-90 18 145)" text-anchor="middle">זמן ניתוק (שניות)</text>
-          </svg>`,
-
-        'images/curve_b20.png': `
-          <svg viewBox="0 0 460 300" class="w-full max-w-md h-auto rounded-lg bg-slate-900 border border-slate-700">
-            <rect width="460" height="300" fill="#0f172a"/>
-            <g stroke="#1e293b" stroke-width="1">
-              <line x1="65" y1="45" x2="430" y2="45"/><line x1="65" y1="90" x2="430" y2="90"/>
-              <line x1="65" y1="135" x2="430" y2="135"/><line x1="65" y1="180" x2="430" y2="180"/>
-              <line x1="65" y1="225" x2="430" y2="225"/>
-              <line x1="115" y1="25" x2="115" y2="255"/><line x1="175" y1="25" x2="175" y2="255"/>
-              <line x1="235" y1="25" x2="235" y2="255"/><line x1="295" y1="25" x2="295" y2="255"/>
-              <line x1="355" y1="25" x2="355" y2="255"/>
-            </g>
-            <line x1="65" y1="20" x2="65" y2="255" stroke="#94a3b8" stroke-width="2"/>
-            <line x1="65" y1="255" x2="435" y2="255" stroke="#94a3b8" stroke-width="2"/>
-            <!-- B Curve Band -->
-            <path d="M 95 25 Q 110 95 175 135 Q 215 155 235 168 L 235 245 L 295 245 L 295 150 Q 245 125 185 100 Q 125 65 115 25 Z"
-                  fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/>
-            <!-- Reference Points -->
-            <circle cx="175" cy="118" r="4" fill="#fbbf24"/>
-            <text x="175" y="92" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">2×In (~20s)</text>
-            <circle cx="265" cy="150" r="4" fill="#f43f5e"/>
-            <text x="275" y="132" fill="#fda4af" font-size="11" font-weight="bold">4×In (~8s קר)</text>
-            <!-- Axis ticks -->
-            <text x="95" y="272" fill="#94a3b8" font-size="10" text-anchor="middle">1.13</text>
-            <text x="122" y="272" fill="#94a3b8" font-size="10" text-anchor="middle">1.45</text>
-            <text x="175" y="272" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">2</text>
-            <text x="235" y="272" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">3</text>
-            <text x="265" y="272" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">4</text>
-            <text x="295" y="272" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">5</text>
-            <text x="355" y="272" fill="#94a3b8" font-size="11" text-anchor="middle">10</text>
-            <text x="250" y="292" fill="#cbd5e1" font-size="12" text-anchor="middle">אופיין מא"ז דגם B — כופל זרם נומינלי (In)</text>
-            <text x="58" y="48" fill="#94a3b8" font-size="10" text-anchor="end">1000s</text>
-            <text x="58" y="138" fill="#94a3b8" font-size="10" text-anchor="end">10s</text>
-            <text x="58" y="248" fill="#94a3b8" font-size="10" text-anchor="end">0.01s</text>
-          </svg>`,
-
-        'images/mcb_parts.png': `
-          <svg viewBox="0 0 360 360" class="w-full max-w-sm h-auto rounded-lg bg-slate-900 border border-slate-700">
-            <rect width="360" height="360" fill="#0f172a"/>
-            <!-- MCB Outer Shell -->
-            <rect x="75" y="30" width="210" height="300" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
-            <!-- 1: Toggle Switch -->
-            <path d="M 75 150 L 32 135 L 32 165 L 75 175 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
-            <circle cx="38" cy="115" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="38" y="120" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">1</text>
-            <!-- 2: Actuator Mechanism -->
-            <rect x="100" y="135" width="55" height="45" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
-            <circle cx="127" cy="112" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="127" y="117" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">2</text>
-            <!-- 3: Contacts -->
-            <line x1="165" y1="145" x2="195" y2="175" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="195" cy="175" r="4" fill="#fbbf24"/>
-            <circle cx="198" cy="135" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="198" y="140" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">3</text>
-            <!-- 4: Terminals (Top & Bottom) -->
-            <rect x="145" y="38" width="44" height="26" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
-            <rect x="145" y="296" width="44" height="26" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
-            <circle cx="215" cy="51" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="215" y="56" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">4</text>
-            <!-- 5: Bimetal Strip -->
-            <rect x="108" y="205" width="12" height="75" rx="3" fill="#f97316" stroke="#fed7aa" stroke-width="1.5"/>
-            <circle cx="95" cy="245" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="95" y="250" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">5</text>
-            <!-- 6: Calibration Screw -->
-            <line x1="120" y1="265" x2="155" y2="265" stroke="#94a3b8" stroke-width="4"/>
-            <circle cx="145" cy="282" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="145" y="287" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">6</text>
-            <!-- 7: Solenoid / Electromagnet -->
-            <rect x="180" y="78" width="75" height="36" rx="5" fill="#7c3aed" fill-opacity="0.45" stroke="#c084fc" stroke-width="2"/>
-            <path d="M 190 78 L 190 114 M 202 78 L 202 114 M 214 78 L 214 114 M 226 78 L 226 114 M 238 78 L 238 114" stroke="#e9d5ff" stroke-width="1.5"/>
-            <circle cx="268" cy="96" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="268" y="101" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">7</text>
-            <!-- 8: Arc Chute -->
-            <g stroke="#ef4444" stroke-width="2.5">
-              <line x1="205" y1="205" x2="268" y2="205"/><line x1="205" y1="218" x2="268" y2="218"/>
-              <line x1="205" y1="231" x2="268" y2="231"/><line x1="205" y1="244" x2="268" y2="244"/>
-              <line x1="205" y1="257" x2="268" y2="257"/>
-            </g>
-            <circle cx="268" cy="231" r="13" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-            <text x="268" y="236" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">8</text>
-          </svg>`,
-
-        'images/selectivity.png': `
-          <svg viewBox="0 0 460 280" class="w-full max-w-md h-auto rounded-lg bg-slate-900 border border-slate-700">
-            <rect width="460" height="280" fill="#0f172a"/>
-            <line x1="60" y1="20" x2="60" y2="240" stroke="#94a3b8" stroke-width="2"/>
-            <line x1="60" y1="240" x2="430" y2="240" stroke="#94a3b8" stroke-width="2"/>
-            <!-- 63A Curve -->
-            <path d="M 145 30 Q 155 120 215 155 L 215 225 L 415 225" fill="none" stroke="#38bdf8" stroke-width="3"/>
-            <!-- 80A Curve -->
-            <path d="M 175 30 Q 185 110 265 145 L 265 190 L 315 190 L 315 225 L 415 225" fill="none" stroke="#f59e0b" stroke-width="3"/>
-            <!-- Ik max dashed line -->
-            <line x1="315" y1="190" x2="315" y2="240" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,4"/>
-            <text x="315" y="258" fill="#fda4af" font-size="12" font-weight="bold" text-anchor="middle">Ik max</text>
-            <text x="135" y="45" fill="#38bdf8" font-size="13" font-weight="bold">63A</text>
-            <text x="195" y="45" fill="#fbbf24" font-size="13" font-weight="bold">80A</text>
-            <text x="288" y="212" fill="#e2e8f0" font-size="11" text-anchor="middle">tv</text>
-            <text x="250" y="272" fill="#cbd5e1" font-size="12" text-anchor="middle">סלקטיביות חלקית (זמן) עד Ik max</text>
-          </svg>`,
-
-        'images/pkzm0.png': `
-          <svg viewBox="0 0 360 240" class="w-full max-w-sm h-auto rounded-lg bg-slate-900 border border-slate-700">
-            <rect width="360" height="240" fill="#0f172a"/>
-            <rect x="105" y="25" width="150" height="190" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-            <text x="180" y="52" fill="#0369a1" font-size="15" font-weight="bold" text-anchor="middle">EATON PKZM0-10</text>
-            <!-- Start / Stop buttons -->
-            <rect x="130" y="75" width="42" height="26" rx="4" fill="#ef4444"/>
-            <text x="151" y="93" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">0</text>
-            <rect x="188" y="75" width="42" height="26" rx="4" fill="#1e293b"/>
-            <text x="209" y="93" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">I</text>
-            <!-- Thermal Dial -->
-            <circle cx="180" cy="150" r="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-            <line x1="180" y1="150" x2="194" y2="136" stroke="#ef4444" stroke-width="3"/>
-            <text x="180" y="195" fill="#334155" font-size="11" font-weight="bold" text-anchor="middle">מפסק מגן למנוע (6.3–10A)</text>
-          </svg>`,
-
-        'images/panel_plastic.png': `
-          <svg viewBox="0 0 460 250" class="w-full max-w-md h-auto rounded-lg bg-slate-900 border border-slate-700">
-            <rect width="460" height="250" fill="#0f172a"/>
-            <!-- Plastic Panel Box -->
-            <rect x="30" y="25" width="400" height="195" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,3"/>
-            <text x="230" y="48" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">לוח דירתי מפלסטיק (בידוד כפול)</text>
-            <!-- Main Line -->
-            <rect x="55" y="70" width="75" height="42" rx="6" fill="#334155" stroke="#94a3b8"/>
-            <text x="92" y="95" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">נתיך ח"ח 63A</text>
-            <rect x="155" y="70" width="95" height="42" rx="6" fill="#0369a1" stroke="#7dd3fc"/>
-            <text x="202" y="95" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">מא"ז ראשי C40</text>
-            <rect x="275" y="70" width="125" height="42" rx="6" fill="#0f766e" stroke="#5eead4"/>
-            <text x="337" y="95" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">פחת 40A / 30mA</text>
-            <!-- Final Circuits -->
-            <g fill="#334155" stroke="#64748b">
-              <rect x="55" y="145" width="60" height="45" rx="5"/>
-              <rect x="128" y="145" width="60" height="45" rx="5"/>
-              <rect x="201" y="145" width="65" height="45" rx="5" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
-              <rect x="279" y="145" width="60" height="45" rx="5"/>
-              <rect x="352" y="145" width="55" height="45" rx="5"/>
-            </g>
-            <text x="85" y="172" fill="#e2e8f0" font-size="11" text-anchor="middle">C10</text>
-            <text x="158" y="172" fill="#e2e8f0" font-size="11" text-anchor="middle">C16</text>
-            <text x="233" y="172" fill="#fed7aa" font-size="12" font-weight="bold" text-anchor="middle">C20 ★</text>
-            <text x="309" y="172" fill="#e2e8f0" font-size="11" text-anchor="middle">C16</text>
-            <text x="379" y="172" fill="#e2e8f0" font-size="11" text-anchor="middle">B10</text>
-          </svg>`
-      };
-      return svgs[imagePath] || '';
-    }
-
-    // =========================================================================
-    // 2. QUESTION BANK (30 HIGH-ACCURACY QUESTIONS)
+    // 2. QUESTION BANK (23 AUTHENTIC BANK QUESTIONS FIRST + 12 ENRICHMENT)
     // =========================================================================
     const QUESTIONS = [
-      // --- Category: אופיינים B / C / D ---
+      // ==================== BANK QUESTIONS (1–23) ====================
       {
         id: 1,
+        sourceType: 'bank',
         category: 'אופיינים B / C / D',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 1 / קובץ 2 שאלה 35',
+        source: '📄 תרגול עצמי — שאלה 1 / מאגר 14779 — שאלה 35',
         image: 'images/curve_bcd.png',
-        imageCaption: 'אופייני מא"ז B, C, D — יש לשמור בשם images/curve_bcd.png',
+        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
         question: 'נתון איור - אופיין של מא"ז. הסבר את עקרון הפעולה של ההגנה התרמית באופיין:',
         options: [
           'א. ככל שהערך של זרם יתר גדול יותר - זמן הניתוק קצר יותר.',
@@ -519,33 +333,33 @@
           'ד. ככל שהערך של זרם קצר גדול יותר - זמן הניתוק ארוך יותר.'
         ],
         correct: 0,
-        explanation: 'באופיין הזרם-זמן של ההגנה התרמית (העקומה העליונה), הקשר בין הזרם לזמן הניתוק הוא הפוך (אופיין תלוי-זרם): ככל שזרם העומס היתר גדול יותר, הדו-מתכת מתחממת מהר יותר וזמן הניתוק קצר יותר.'
+        explanation: 'ההגנה התרמית (דו-מתכת) פועלת באופיין זמן הפוך — ככל שזרם העומס היתר גדול יותר, ההתחממות מהירה יותר וזמן הניתוק מתקצר.'
       },
       {
         id: 2,
+        sourceType: 'bank',
         category: 'אופיינים B / C / D',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 2',
+        source: '📄 תרגול עצמי — שאלה 2 (עמ\' 2)',
         image: 'images/curve_b20.png',
-        imageCaption: 'אופיין זרם-זמן של מא"ז דגם B — יש לשמור בשם images/curve_b20.png',
-        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 80A, תוך כמה זמן ואיזה תחום הגנה יופעל?',
+        imageCaption: 'אופיין זרם-זמן מא"ז דגם B (images/curve_b20.png)',
+        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 80A, תוך כמה זמן ואיזה תחום הגנה הופעל?',
         options: [
           'א. המבטח יופעל תוך 2 שניות - תחום הגנה מגנטי.',
           'ב. המבטח יופעל תוך 2 שניות - תחום הגנה תרמי.',
           'ג. המבטח יופעל תוך 8 שניות - תחום הגנה תרמי.',
           'ד. המבטח יופעל תוך 8 שניות - תחום הגנה מגנטי.'
         ],
-        correct: 2,
-        explanation: 'כופל הזרם הוא 80A / 20A = 4×In. הגנה מגנטית פועלת מיידית (כ-0.01–0.02 שניות), לא תוך שניות. בקריאת העקומה העליונה (מצב קר, זמן הניתוק המרבי) בערך 4×In, זמן הניתוק התרמי הוא כ-8 שניות (ובמצב חם כ-2 שניות).'
+        correct: 0,
+        explanation: 'כופל הזרם הוא 80/20 = 4·In. בדגם B התחום המגנטי הוא 3–5·In, ולכן בכופל 4 נכנסים לתחום ההגנה המגנטי (ניתוק מהיר עד 2 שניות ומטה).'
       },
       {
         id: 3,
+        sourceType: 'bank',
         category: 'אופיינים B / C / D',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 9 / קובץ 2 שאלה 36',
+        source: '📄 תרגול עצמי — שאלה 9 / מאגר 14779 — שאלה 36',
         image: 'images/curve_b20.png',
-        imageCaption: 'אופיין זרם-זמן של מא"ז דגם B — יש לשמור בשם images/curve_b20.png',
-        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 40A, תוך כמה זמן ואיזה תחום הגנה יופעל?',
+        imageCaption: 'אופיין זרם-זמן מא"ז דגם B (images/curve_b20.png)',
+        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 40A, תוך כמה זמן ואיזה תחום הגנה הופעל?',
         options: [
           'א. המבטח יופעל תוך 40 שניות - תחום הגנה מגנטי.',
           'ב. המבטח יופעל תוך 20 שניות - תחום הגנה תרמי.',
@@ -553,244 +367,80 @@
           'ד. המבטח יופעל תוך 30 שניות - תחום הגנה מגנטי.'
         ],
         correct: 1,
-        explanation: 'כופל הזרם הוא 40A / 20A = 2×In. זהו תחום ההגנה התרמית (מתחת ל-3×In). לפי האופיין, ב-2×In זמן הניתוק נמצא בין 10 ל-40 שניות (בממוצע כ-20 שניות) בתחום התרמי.'
+        explanation: 'כופל הזרם הוא 40/20 = 2·In. בגרף דגם B, בערך 2·In נמצאים בתחום התרמי (מתחת ל-3·In) וזמן הניתוק הוא סביב 20 שניות.'
       },
       {
         id: 4,
-        category: 'אופיינים B / C / D',
-        fromFile: false,
-        source: 'שאלת העשרה — תקן IEC 60898-1',
-        image: 'images/curve_bcd.png',
-        imageCaption: 'אופייני מא"ז B, C, D — יש לשמור בשם images/curve_bcd.png',
-        question: 'מהו טווח הפעולה של המנגנון המגנטי (ניתוק מיידי) במא"ז בעל אופיין B, C ו-D בהתאמה?',
-        options: [
-          'א. B: 2–3×In | C: 3–5×In | D: 5–10×In',
-          'ב. B: 3–5×In | C: 5–10×In | D: 10–20×In',
-          'ג. B: 1.13–1.45×In | C: 3–5×In | D: 10–15×In',
-          'ד. B: 5–10×In | C: 10–20×In | D: 20–30×In'
-        ],
-        correct: 1,
-        explanation: 'לפי תקן IEC 60898-1, תחום ההפעלה המגנטית המיידית הוא: אופיין B בין 3 ל-5 פעמים In, אופיין C בין 5 ל-10 פעמים In, ואופיין D בין 10 ל-20 פעמים In.'
-      },
-      {
-        id: 5,
-        category: 'אופיינים B / C / D',
-        fromFile: false,
-        source: 'שאלת העשרה — תקן IEC 60898-1',
-        question: 'לאילו צרכנים מתאים במיוחד מא"ז בעל אופיין D?',
-        options: [
-          'א. מעגלי תאורת ליבון ולד ובתי תקע ביתיים רגילים.',
-          'ב. הגנה על מוליכים ארוכים מאוד בהם זרם הקצר נמוך.',
-          'ג. צרכנים בעלי זרמי התנעה גבוהים במיוחד כגון מנועים כבדים, שנאים ורתכות.',
-          'ד. הגנה בלעדית מפני התחשמלות וזרמי זליגה לאדמה.'
-        ],
-        correct: 2,
-        explanation: 'מא"ז אופיין D מאפשר זרמי התנעה גבוהים (עד 10×In ללא ניתוק מגנטי מיידי), ולכן משמש למנועים תעשייתיים כבדים, שנאים ורתכות.'
-      },
-      {
-        id: 6,
-        category: 'אופיינים B / C / D',
-        fromFile: false,
-        source: 'שאלת העשרה — תקן IEC 60898-1',
-        image: 'images/curve_b20.png',
-        imageCaption: 'ערכי 1.13×In ו-1.45×In באופיין — images/curve_b20.png',
-        question: 'מהי המשמעות של הערכים 1.13×In ו-1.45×In המסומנים בתחתית אופיין המא"ז?',
-        options: [
-          'א. 1.13×In הוא זרם קצר מזערי, ו-1.45×In הוא זרם קצר מרבי.',
-          'ב. בזרם 1.13×In המא"ז לא ינתק במשך שעה לפחות; בזרם 1.45×In המא"ז חייב לנתק תוך שעה לכל היותר.',
-          'ג. בזרם 1.13×In המא"ז מנתק תוך 5 שניות; בזרם 1.45×In המא"ז מנתק מיידית.',
-          'ד. אלה מקדמי תיקון לטמפרטורת הסביבה של כבלים בקרקע.'
-        ],
-        correct: 1,
-        explanation: 'לפי תקן IEC 60898-1 (במצב קר בטמפרטורת כיול 30°C): זרם אי-הפעלה (Int = 1.13×In) אינו מנתק לפחות שעה, וזרם הפעלה (It = 1.45×In) מנתק תוך שעה לכל היותר.'
-      },
-      {
-        id: 7,
-        category: 'אופיינים B / C / D',
-        fromFile: true,
-        source: 'קובץ 2 שאלה 3',
-        question: 'עומס כולל של 10kW הופעל בדירת מגורים סטנדרטית (מתח הזנה חד-מופעי 230V, מפסק ראשי C40A). איך יגיב המא"ז הראשי?',
-        options: [
-          'א. מא"ז ראשי ינתק את הדירה באופן מיידי.',
-          'ב. מא"ז ראשי ינתק את הדירה תוך 5 שניות ולא יותר.',
-          'ג. מא"ז ראשי ינתק את הדירה תוך פחות משעה (תחום תרמי).',
-          'ד. מא"ז ראשי לא ינתק את הדירה כלל (הזרם קטן מזרם אי-ההפעלה 1.13×In).'
-        ],
-        correct: 3,
-        explanation: 'הזרם הזורם הוא I = 10,000 / 230 = 43.48A. היחס לזרם הנקוב הוא 43.48 / 40 = 1.087×In, שהוא קטן מזרם אי-ההפעלה (1.13×40 = 45.2A), ולכן המא"ז לא ינתק.'
-      },
-      {
-        id: 8,
-        category: 'אופיינים B / C / D',
-        fromFile: false,
-        source: 'שאלת העשרה — תקן IEC 60898-1',
-        question: 'במא"ז מדגם C16A התרחש קצר שיצר זרם של 160A. איזה מנגנון יופעל ותוך כמה זמן?',
-        options: [
-          'א. מנגנון תרמי — תוך כ-5 שניות.',
-          'ב. מנגנון מגנטי — ניתוק מיידי (תוך כ-0.01–0.02 שניות).',
-          'ג. מנגנון תרמי — תוך כ-20 שניות.',
-          'ד. המא"ז לא ינתק כי הזרם נמוך מהתחום המגנטי.'
-        ],
-        correct: 1,
-        explanation: 'כופל הזרם הוא 160A / 16A = 10×In. באופיין C זהו הגבול העליון של תחום הניתוק המגנטי (5–10×In), ולכן מובטח ניתוק מגנטי מיידי תוך כ-10–20 מילי-שניות.'
-      },
-      {
-        id: 9,
-        category: 'אופיינים B / C / D',
-        fromFile: false,
-        source: 'שאלת העשרה — השפעת טמפרטורה',
-        question: 'כיצד משפיעה טמפרטורת סביבה גבוהה (למשל 50°C בלוח סגור, מעל טמפרטורת הכיול 30°C) על פעולת המא"ז?',
-        options: [
-          'א. אין שום השפעה על המא"ז.',
-          'ב. הדו-מתכת תתנתק מוקדם יותר — כלומר המא"ז יקפוץ בזרם נמוך מהזרם הנקוב.',
-          'ג. המנגנון המגנטי ינתק רק בזרם כפול.',
-          'ד. המא"ז יוכל לשאת זרם גבוה יותר לפני הניתוק התרמי.'
-        ],
-        correct: 1,
-        explanation: 'מא"זים מכוילים לרוב ל-30°C. בטמפרטורת סביבה גבוהה יותר, רצועת הדו-מתכת כבר חמה יותר מראש ולכן תתכופף ותנתק בזרם נמוך מהזרם הנקוב (Derating).'
-      },
-
-      // --- Category: מבנה המא"ז ---
-      {
-        id: 10,
+        sourceType: 'bank',
         category: 'מבנה המא"ז',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 4',
+        source: '📄 תרגול עצמי — שאלה 4 (עמ\' 4)',
         image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — יש לשמור בשם images/mcb_parts.png',
-        question: 'נתון איור מבנה פנימי של מא"ז. זהה את החלק המסומן במספר 4:',
-        options: [
-          'א. תא כיבוי קשת',
-          'ב. מנגנון דו-מתכת (הגנה תרמית)',
-          'ג. ברגים / הדקים להידוק מוליכי החיבור לחשמל',
-          'ד. מנגנון המבוסס על אלקטרומגנט (להפסקה מיידית)'
-        ],
-        correct: 2,
-        explanation: 'חלק מספר 4 הוא הדקי החיבור (ברגים להידוק מוליכי הכניסה והיציאה של המא"ז).'
-      },
-      {
-        id: 11,
-        category: 'מבנה המא"ז',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 5',
-        image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — יש לשמור בשם images/mcb_parts.png',
-        question: 'נתון איור מבנה פנימי של מא"ז. זהה את החלק המסומן במספר 7:',
+        imageCaption: 'מבנה פנימי של מא"ז (images/mcb_parts.png)',
+        question: 'נתון מא"ז — זהה את החלק המסומן במספר 4:',
         options: [
           'א. תא כיבוי קשת',
           'ב. מנגנון דו-מתכת (הגנה תרמית)',
           'ג. מנגנון תפעול המגע הנע',
-          'ד. מנגנון המבוסס על אלקטרומגנט / סליל (להפסקה מיידית בעת זרמים גדולים)'
+          'ד. ברגים להידוק מוליכי החיבור לחשמל (מהדקים)'
         ],
         correct: 3,
-        explanation: 'חלק מספר 7 הוא סליל האלקטרומגנט (Solenoid) המושך ליבה ברזלית ומפיל את המנגנון מיידית בזמן קצר.'
+        explanation: 'חלק 4 הם הברגים/מהדקים להידוק מוליכי ההזנה והיציאה למא"ז.'
       },
       {
-        id: 12,
+        id: 5,
+        sourceType: 'bank',
         category: 'מבנה המא"ז',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 6',
+        source: '📄 תרגול עצמי — שאלה 5 (עמ\' 5)',
         image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — יש לשמור בשם images/mcb_parts.png',
-        question: 'נתון איור מבנה פנימי של מא"ז. זהה את החלק המסומן במספר 1:',
-        options: [
-          'א. מתג הפעלה (משמש להפסקה יזומה, להפעלה מחדש ולחיווי מצב המא"ז)',
-          'ב. בורג כוונון (מכוון ע"י היצרן בלבד)',
-          'ג. מגעים (נייח ונע)',
-          'ד. מנגנון דו-מתכת (הגנה תרמית)'
-        ],
-        correct: 0,
-        explanation: 'חלק מספר 1 הוא מתג ההפעלה (הידית החיצונית) המשמש למיתוג ידני ולחיווי מצב ON/OFF.'
-      },
-      {
-        id: 13,
-        category: 'מבנה המא"ז',
-        fromFile: false,
-        source: 'שאלת העשרה — מבנה המא"ז',
-        image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — יש לשמור בשם images/mcb_parts.png',
-        question: 'נתון איור מבנה פנימי של מא"ז. זהה את החלק המסומן במספר 5:',
+        imageCaption: 'מבנה פנימי של מא"ז (images/mcb_parts.png)',
+        question: 'נתון מא"ז — זהה את החלק המסומן במספר 7:',
         options: [
           'א. תא כיבוי קשת',
-          'ב. מנגנון דו-מתכת (הגנה תרמית מפני עומס יתר)',
-          'ג. בורג כוונון',
-          'ד. אלקטרומגנט (הגנה מגנטית)'
+          'ב. מנגנון דו-מתכת (הגנה תרמית)',
+          'ג. מנגנון המבוסס על אלקטרומגנט (להפסקה מיידית בעת זרמי קצר)',
+          'ד. בורג כוונון יצרן'
         ],
-        correct: 1,
-        explanation: 'חלק מספר 5 הוא רצועת הדו-מתכת (Bimetal) האחראית להגנה התרמית מפני זרם יתר ממושך.'
+        correct: 2,
+        explanation: 'חלק 7 הוא סליל האלקטרומגנט המפעיל את הניתוק המיידי בזרמי קצר.'
       },
       {
-        id: 14,
+        id: 6,
+        sourceType: 'bank',
         category: 'מבנה המא"ז',
-        fromFile: false,
-        source: 'שאלת העשרה — מבנה המא"ז',
+        source: '📄 תרגול עצמי — שאלה 6 (עמ\' 6)',
         image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — יש לשמור בשם images/mcb_parts.png',
-        question: 'נתון איור מבנה פנימי של מא"ז. זהה את החלק המסומן במספר 8 ומה תפקידו:',
+        imageCaption: 'מבנה פנימי של מא"ז (images/mcb_parts.png)',
+        question: 'נתון מא"ז — זהה את החלק המסומן במספר 1:',
         options: [
-          'א. תא כיבוי קשת — מחלק, מקרר ומכבה את הקשת החשמלית הנוצרת בעת פתיחת המגעים.',
-          'ב. בורג כוונון — מאפשר לחשמלאי לשנות את הזרם הנקוב של המא"ז.',
-          'ג. סליל אלקטרומגנט — מפעיל ניתוק מיידי בזרם קצר.',
-          'ד. מנגנון דו-מתכת — מתכופף בחום ומנתק עומס יתר.'
+          'א. מתג הפעלה (משמש להפסקה יזומה, הפעלה מחדש וחיווי מצב המא"ז)',
+          'ב. מגעים ראשיים',
+          'ג. תא כיבוי קשת',
+          'ד. מנגנון דו-מתכת'
         ],
         correct: 0,
-        explanation: 'חלק מספר 8 הוא תא כיבוי הקשת (Arc Chute) המכיל לוחיות מתכת המפצלות ומקררות את הקשת החשמלית עד לכיבויה.'
+        explanation: 'חלק 1 הוא מתג ההפעלה הידני (ידית המא"ז) שגם מהווה חיווי על מצב מופעל/מופסק.'
       },
       {
-        id: 15,
+        id: 7,
+        sourceType: 'bank',
         category: 'מבנה המא"ז',
-        fromFile: false,
-        source: 'שאלת העשרה — מבנה המא"ז',
-        image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — יש לשמור בשם images/mcb_parts.png',
-        question: 'מה תפקידו של בורג הכוונון (חלק מספר 6) במא"ז, והאם מותר לחשמלאי לכוון אותו בשטח?',
-        options: [
-          'א. כוונון זרם הקצר המיידי; מותר לכוונון ע"י חשמלאי מוסמך.',
-          'ב. קביעה מדויקת של זרם העבודה התרמי; מתבצע ע"י היצרן במפעל בלבד ולא ניתן/אסור לשנותו.',
-          'ג. הידוק מוליך האפס בלוח החשמל.',
-          'ד. שחרור מכני של המא"ז מפס ה-DIN.'
-        ],
-        correct: 1,
-        explanation: 'בורג הכוונון (חלק 6) מכויל במפעל הייצור לקביעה מדויקת של נקודת ההפעלה של הדו-מתכת, ולאחריו הוא נאטם ולא ניתן לכוונון בשטח.'
-      },
-      {
-        id: 16,
-        category: 'מבנה המא"ז',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 47 / קובץ 2 שאלה 32',
-        question: 'התקן דו-מתכת (Bimetal) במא"ז פועל על פי עקרון:',
+        source: '📄 תרגול עצמי — שאלה 47 / מאגר 14779 — שאלה 32',
+        question: 'התקן דו-מתכת (במא"ז / ממסר עומס יתר) פועל על פי עקרון:',
         options: [
           'א. שינוי עוצמת הזרם כתוצאה משינוי טמפרטורה.',
           'ב. יצירת הפרש פוטנציאלים בין שתי מתכות בעת עליית טמפרטורה.',
           'ג. שינוי התנגדות של המתכות כתוצאה משינוי טמפרטורה.',
-          'ד. התפשטות קווית הגורמת להתארכות שונה של שתי המתכות כתוצאה מעליית הטמפרטורה.'
+          'ד. התפשטות קווית הגורמת להתארכות שונה של המתכות כתוצאה מעליית הטמפרטורה.'
         ],
         correct: 3,
-        explanation: 'הדו-מתכת בנויה משתי מתכות בעלות מקדמי התפשטות תרמית שונים המוצמדות יחד. בחימום, מתכת אחת מתארכת יותר מהשנייה, מה שגורם לכיפוף הרצועה ולהפעלת מנגנון הניתוק.'
+        explanation: 'הדו-מתכת מורכבת משתי מתכות בעלות מקדם התפשטות תרמית שונה; בהתחממות היא מתכופפת ומשחררת את מנגנון הניתוק.'
       },
       {
-        id: 17,
-        category: 'מבנה המא"ז',
-        fromFile: false,
-        source: 'שאלת העשרה — סימונים על מא"ז',
-        question: 'על חזית מא"ז מופיע הסימון "6000" בתוך מלבן, ומתחתיו "3" בתוך ריבוע. מה משמעות סימונים אלה?',
-        options: [
-          'א. 6000 שעות עבודה, ו-3 שנות אחריות.',
-          'ב. כושר ניתוק נומינלי של 6,000A (6kA) בזרם קצר, ודרגת הגבלת אנרגיה (I²t) מסוג 3.',
-          'ג. מתח בידוד של 6,000V, ומספר קטבים 3.',
-          'ד. זרם קצר מזערי של 6,000mA, ואופיין מגנטי פי 3.'
-        ],
-        correct: 1,
-        explanation: 'המספר במלבן מציין את כושר הניתוק הנומינלי (Icn = 6kA), והמספר 3 בריבוע מציין Energy Limiting Class 3 — הגבלה גבוהה של אנרגיית הקצר העוברת.'
-      },
-
-      // --- Category: מאמ"תים (MCCB) וכוונון ---
-      {
-        id: 18,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: true,
-        source: 'קובץ 2 שאלה 51',
-        question: 'מהי עוצמתו של זרם הבדיקה הגבוה I₂ של מאמ"ת (MCCB) הניתן לכוונון?',
+        id: 8,
+        sourceType: 'bank',
+        category: 'מאמ"תים (MCCB)',
+        source: '📄 מאגר 14779 — שאלה 51 (עמ\' 17)',
+        question: 'מהי עוצמתו של זרם הבדיקה הגבוה I₂ של מאמ"ת הניתן לכוונון?',
         options: [
           'א. I₂ = 1.75 × In',
           'ב. I₂ = 1.60 × In',
@@ -798,90 +448,92 @@
           'ד. I₂ = 1.30 × In'
         ],
         correct: 3,
-        explanation: 'בניגוד למא"ז רגיל (IEC 60898-1) שבו I₂ = 1.45×In, במאמ"ת הניתן לכוונון (תקן IEC 60947-2) זרם אי-ההפעלה הוא I₁ = 1.05×Ir וזרם ההפעלה (בדיקה גבוה) הוא I₂ = 1.30×Ir (או In).'
+        explanation: 'במאמ"ת הניתן לכוונון (תקן IEC 60947-2), זרם ההפעלה הוודאי I₂ הוא 1.30 × In (לעומת 1.45 × In במא"ז ביתי).'
       },
       {
-        id: 19,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 36',
-        question: 'נמדדה עכבת לולאת תקלה של 0.3Ω במתקן המוגן ע"י מאמ"ת של 125A. לאיזה ערך יש לכייל את מנגנון זרם הקצר (המגנטי)?',
+        id: 9,
+        sourceType: 'bank',
+        category: 'אופיינים B / C / D',
+        source: '📄 מאגר 14779 — שאלה 3 (עמ\' 2)',
+        question: 'עומס כולל של 10 קילוואט הופעל בדירת מגורים סטנדרטית (מתח הזנה חד-מופעי 230V, מפסק ראשי C40A). איך יגיב מא"ז ראשי?',
         options: [
-          'א. נכייל ל-766.66 אמפר',
-          'ב. נכייל ל-750 אמפר',
-          'ג. נכייל ל-1250 אמפר',
-          'ד. נכייל ל-500 אמפר'
+          'א. מא"ז ראשי ינתק את הדירה באופן מיידי.',
+          'ב. מא"ז ראשי ינתק את הדירה תוך 5 שניות ולא יותר.',
+          'ג. מא"ז ראשי ינתק את הדירה תוך פחות משעה (זמן תגובה של החלק התרמי).',
+          'ד. מא"ז ראשי לא ינתק את הדירה כלל (זרם שיזרום דרכו קטן מזרם ההפעלה).'
         ],
         correct: 3,
-        explanation: 'זרם הקצר הצפוי הוא Ik = 230 / 0.3 = 766.67A. למנגנון המגנטי במאמ"ת יש סבולת (טולרנס) של ±20%. אם נכייל ל-750A, הניתוק המובטח יהיה רק ב-750×1.2 = 900A (גבוה מ-766.67A!). בכיול ל-500A (4×In), הניתוק המובטח הוא ב-500×1.2 = 600A ≤ 766.67A, ולכן 500A מבטיח ניתוק מגנטי ודאי.'
+        explanation: 'הזרם הוא I = 10,000 / 230 = 43.48A. זרם אי-ההפעלה של מא"ז הוא I₁ = 1.13 × 40A = 45.2A. מאחר ש-43.48A < 45.2A, המא"ז לא ינתק.'
       },
       {
-        id: 20,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: false,
-        source: 'שאלת העשרה — מאמ"תים IEC 60947-2',
-        question: 'מהם ההבדלים העיקריים בין מא"ז (MCB) לבין מאמ"ת (MCCB)?',
+        id: 10,
+        sourceType: 'bank',
+        category: 'לולאת תקלה וחוק החשמל',
+        source: '📄 מאגר 14779 — שאלה 2 (עמ\' 2)',
+        question: 'עכבתה של לולאת התקלה שנמדדה במעגל הראשי החד-מופעי של דירת המגורים (C40A, 230V) היא ZL = 0.90Ω. איך התוצאה עונה על דרישות החוק?',
         options: [
-          'א. מא"ז מיועד לזרמים גבוהים (מעל 1000A) ומאמ"ת לדירות מגורים בלבד.',
-          'ב. מאמ"ת מתאים לזרמים נקובים גבוהים יותר (עד ~1600A), בעל כושר ניתוק גבוה יותר וניתן לכוונון הגנות תרמית ומגנטית.',
-          'ג. למאמ"ת אין הגנה תרמית אלא רק הגנה מגנטית.',
-          'ד. מא"ז מגן מפני התחשמלות ומאמ"ת מגן רק מפני עומס יתר.'
-        ],
-        correct: 1,
-        explanation: 'מא"ז (MCB, תקן IEC 60898-1) מיועד לזרמים עד 125A ללא כוונון ובעל כושר ניתוק של עד 10–25kA. מאמ"ת (MCCB, תקן IEC 60947-2) מגיע לזרמים גבוהים בהרבה, כושר ניתוק של עשרות kA ואפשרות לכוונון מדויק של Ir ו-Ii.'
-      },
-      {
-        id: 21,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: false,
-        source: 'שאלת העשרה — מאמ"תים',
-        question: 'במאמ"ת (MCCB) בעל הגנה תרמו-מגנטית הניתנת לכוונון, מה מייצגים הפרמטרים Ir ו-Ii (או Im)?',
-        options: [
-          'א. Ir הוא זרם הזליגה לאדמה, ו-Ii הוא זרם האיפוס.',
-          'ב. Ir הוא כוונון זרם ההגנה התרמית (עומס יתר), ו-Ii הוא כוונון זרם ההגנה המגנטית המיידית (קצר).',
-          'ג. Ir הוא כושר הניתוק בשירות, ו-Ii הוא כושר הניתוק המרבי.',
-          'ד. Ir הוא הזרם המרבי בכבל, ו-Ii הוא זרם ההתנעה של המנוע.'
-        ],
-        correct: 1,
-        explanation: 'Ir (Rated/Thermal setting) קובע את זרם העבודה של ההגנה התרמית (לרוב 0.7–1.0×In), ו-Ii (Instantaneous) קובע את סף הניתוק המגנטי המיידי (למשל 5–10×In).'
-      },
-      {
-        id: 22,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: false,
-        source: 'שאלת העשרה — מאמ"תים',
-        question: 'מה ההבדל בין Icu לבין Ics בנתוני כושר הניתוק של מאמ"ת?',
-        options: [
-          'א. Icu הוא כושר ניתוק מרבי מוחלט (לאחריו המפסק עלול לצאת משימוש); Ics הוא כושר ניתוק שירותי (לאחריו המפסק ממשיך לתפקד כרגיל).',
-          'ב. Icu מתייחס לזרם ישר (DC) ו-Ics לזרם חילופין (AC).',
-          'ג. Ics תמיד גדול יותר מ-Icu.',
-          'ד. Icu הוא זרם עומס יתר ו-Ics הוא זרם התנעה.'
+          'א. התוצאה גבוהה מהערך המרבי, לכן לא ניתן לאשר להפעיל את המתקן.',
+          'ב. התוצאה גבוהה מהערך המזערי, לכן כן ניתן לאשר להפעיל את המתקן.',
+          'ג. התוצאה נמוכה מהערך המרבי, לכן כן ניתן לאשר להפעיל את המתקן.',
+          'ד. התוצאה נמוכה מהערך המזערי, לכן לא ניתן לאשר להפעיל את המתקן.'
         ],
         correct: 0,
-        explanation: 'Icu (Ultimate Breaking Capacity) הוא הזרם המרבי שהמאמ"ת יכול לנתק בבטחה (ייתכן שיידרש להחליפו לאחר מכן). Ics (Service Breaking Capacity, באחוזים מ-Icu כגון 50%–100%) הוא הזרם שלאחר ניתוקו המפסק נשאר תקין להמשך עבודה.'
+        explanation: 'עבור מא"ז C40A הערך המרבי המותר הוא כ-0.87Ω (230 / (6.6×40)). מכיוון שנמדד 0.90Ω > 0.87Ω, התוצאה גבוהה מהמותר ואסור לאשר הפעלה.'
       },
       {
-        id: 23,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 21',
-        image: 'images/pkzm0.png',
-        imageCaption: 'איור 36 (EATON PKZM0-10) — יש לשמור בשם images/pkzm0.png',
-        question: 'הרכיב המופיע באיור 36 (EATON PKZM0-10) מתאר:',
+        id: 11,
+        sourceType: 'bank',
+        category: 'סלקטיביות',
+        source: '📄 מאגר 14779 — שאלה 31 (עמ\' 10)',
+        image: 'images/selectivity.png',
+        imageCaption: 'אופייני סלקטיביות 63A ו-80A (images/selectivity.png)',
+        question: 'נתון איור - אופיינים של שני מבטחים (63A ו-80A). באיור ניתן לראות מקרה של:',
         options: [
-          'א. מא"ז רגיל (MCB)',
-          'ב. ממסר חוסר פאזה',
-          'ג. ממסר פחת (RCD)',
+          'א. סלקטיביות מלאה - גם זמן וגם זרם.',
+          'ב. סלקטיביות חלקית - רק סלקטיביות זרם מתקיימת.',
+          'ג. סלקטיביות חלקית - רק סלקטיביות זמן מתקיימת.',
+          'ד. עקרון הסלקטיביות אינו מתקיים כלל לפי האיור הנתון.'
+        ],
+        correct: 2,
+        explanation: 'באיור מתקיים הפרש זמנים tv בין המבטחים עד לזרם Ik_max, ומעבר אליו העקומות מתלכדות — זוהי סלקטיביות חלקית (זמן).'
+      },
+      {
+        id: 12,
+        sourceType: 'bank',
+        category: 'סלקטיביות',
+        source: '📄 מאגר 14779 — שאלה 34 (עמ\' 10)',
+        question: 'עקרון סלקטיביות או "מדרג הגנות" הוא:',
+        options: [
+          'א. עקרון לפיו מופעלת ההגנה הרחוקה ביותר ממקום התקלה.',
+          'ב. עקרון לפיו מופעלת ההגנה הקרובה ביותר למקום התקלה ורק ההגנה הזו.',
+          'ג. עקרון לפיו מופעלות כל ההגנות – מהראשית עד ההגנה של מקום התקלה עצמו.',
+          'ד. עקרון לפיו מופעל ממסר פחת במקרה של זרם זליגה.'
+        ],
+        correct: 1,
+        explanation: 'בסלקטיביות תקינה, רק המבטח הקרוב ביותר לתקלה מנתק את המעגל הפגוע, בעוד שאר המתקן ממשיך לעבוד.'
+      },
+      {
+        id: 13,
+        sourceType: 'bank',
+        category: 'מפסקי מנוע ומאמ"תים',
+        source: '📄 תרגול עצמי — שאלה 21 (עמ\' 11)',
+        image: 'images/pkzm0.png',
+        imageCaption: 'מפסק מנוע EATON PKZM0-10 (images/pkzm0.png)',
+        question: 'הרכיב המוצג בתמונה (EATON PKZM0-10) מתאר:',
+        options: [
+          'א. מא"ז רגיל',
+          'ב. ממסר לחוסר פאזה',
+          'ג. ממסר פחת',
           'ד. מפסק מנוע (PKZM)'
         ],
         correct: 3,
-        explanation: 'סדרת PKZM0 של Eaton היא מפסק מגן למנוע (Motor Protective Circuit Breaker) המשלב הגנה תרמית מתכווננת לעומס יתר והגנה מגנטית קבועה לקצר.'
+        explanation: 'PKZM הוא מפסק מגן למנוע (Motor Protective Circuit Breaker) המשלב הגנה תרמית מתכווננת והגנה מגנטית נגד קצר.'
       },
       {
-        id: 24,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 3',
+        id: 14,
+        sourceType: 'bank',
+        category: 'מפסקי מנוע ומאמ"תים',
+        source: '📄 תרגול עצמי — שאלה 3 (עמ\' 3)',
         question: 'יש להזמין מפסק מנוע (PKZM0) למיתוג ידני של מנוע בעל הספק נקוב 8kW, מקדם הספק 0.72, נצילות 85%, מתח הזנה תלת-מופעי 400V. איזה מפסק תבחר?',
         options: [
           'א. PKZM0-12 (כיוונון תרמי 8...12A)',
@@ -890,13 +542,13 @@
           'ד. PKZM0-25 (כיוונון תרמי 20...25A)'
         ],
         correct: 2,
-        explanation: 'נחשב את הזרם הנקוב של המנוע: In = P / (√3 × U × cosφ × η) = 8000 / (1.732 × 400 × 0.72 × 0.85) = 18.87A. לכן נבחר PKZM0-20 שטווח הכוונון התרמי שלו הוא 16–20A.'
+        explanation: 'I = 8000 / (√3 × 400 × 0.72 × 0.85) ≈ 18.87A. הזרם נופל בתחום הכיוונון 16...20A, לכן בוחרים PKZM0-20.'
       },
       {
-        id: 25,
-        category: 'מאמ"תים (MCCB) וכוונון',
-        fromFile: true,
-        source: 'קובץ 2 שאלה 49',
+        id: 15,
+        sourceType: 'bank',
+        category: 'מפסקי מנוע ומאמ"תים',
+        source: '📄 מאגר 14779 — שאלה 49 (עמ\' 16)',
         question: 'יש להזמין מפסק מנוע (PKZM0) למיתוג ידני של מנוע בעל הספק נקוב 10kW, מקדם הספק 0.72, נצילות 85%, מתח הזנה תלת-מופעי 400V. איזה מפסק תבחר?',
         options: [
           'א. PKZM0-12 (כיוונון תרמי 8...12A)',
@@ -905,48 +557,46 @@
           'ד. PKZM0-25 (כיוונון תרמי 20...25A)'
         ],
         correct: 3,
-        explanation: 'נחשב את הזרם הנקוב: In = 10000 / (1.732 × 400 × 0.72 × 0.85) = 23.58A. לכן נבחר PKZM0-25 (טווח כוונון 20–25A).'
+        explanation: 'I = 10000 / (√3 × 400 × 0.72 × 0.85) ≈ 23.58A. הזרם נמצא בתחום 20...25A, לכן בוחרים PKZM0-25.'
       },
-
-      // --- Category: חוק החשמל, לולאת תקלה וסלקטיביות ---
       {
-        id: 26,
-        category: 'חוק החשמל, לולאת תקלה וסלקטיביות',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 22 / קובץ 2 שאלה 130',
-        question: 'האם יש הגבלת זמן תגובה של מבטח (מא"ז / מאמ"ת) במקרה של קצר בין מופע לגוף מאורק?',
+        id: 16,
+        sourceType: 'bank',
+        category: 'מאמ"תים (MCCB)',
+        source: '📄 תרגול עצמי — שאלה 36 (עמ\' 16)',
+        question: 'נמדדה עכבת לולאת תקלה של 0.3Ω במתקן המוגן ע"י מאמ"ת של 125A. לאיזה ערך נכייל את המנגנון של זרם הקצר (ההגנה המגנטית)?',
         options: [
-          'א. מבטח חייב לנתק את מעגל התקלה תוך 5 שניות לכל היותר.',
-          'ב. מבטח חייב לנתק את מעגל התקלה תוך 40 מילי-שניות (2 מחזורי זרם).',
-          'ג. מבטח חייב לנתק את מעגל התקלה מיידית (אין הגבלה מספרית).',
-          'ד. מבטח אינו מיועד להגיב לתקלה מסוג זה.'
+          'א. נכייל ל-766.66 אמפר',
+          'ב. נכייל ל-750 אמפר',
+          'ג. נכייל ל-1250 אמפר',
+          'ד. נכייל ל-500 אמפר'
         ],
-        correct: 0,
-        explanation: 'לפי תקנות החשמל (הארקות ואמצעי הגנה בפני חישמול), בעת קצר בין מופע לגוף מאורק המבטח חייב לנתק את המעגל תוך 5 שניות לכל היותר.'
+        correct: 1,
+        explanation: 'זרם הקצר הצפוי הוא Ik = 230 / 0.3 = 766.66A. כדי להבטיח ניתוק מגנטי ודאי, מכיילים את המנגנון למדרגה התקנית הקרובה מתחת לזרם הקצר: 6×125A = 750A.'
       },
       {
-        id: 27,
-        category: 'חוק החשמל, לולאת תקלה וסלקטיביות',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 33',
-        question: 'עכבת לולאת התקלה המותרת במעגל המוגן על ידי מא"ז 3×16A אופיין C (להבטחת ניתוק מגנטי מיידי) היא:',
+        id: 17,
+        sourceType: 'bank',
+        category: 'לולאת תקלה וחוק החשמל',
+        source: '📄 תרגול עצמי — שאלה 33 (עמ\' 15)',
+        question: 'עכבת לולאת התקלה המותרת במעגל המוגן על ידי מא"ז 3X16A מסוג C היא:',
         options: [
-          'א. 3.19 אום בדיוק',
+          'א. 3.19 אום',
           'ב. לכל היותר 3.19 אום',
           'ג. לפחות 3.19 אום',
           'ד. לכל היותר 1.437 אום'
         ],
         correct: 3,
-        explanation: 'עבור מא"ז C16A, זרם ההפעלה המגנטי המובטח הוא 10×In = 160A. לכן עכבת לולאת התקלה המרבית היא ZL ≤ 230 / 160 = 1.4375Ω.'
+        explanation: 'לניתוק מגנטי מיידי במא"ז C (עד 10·In = 160A), העכבה המרבית היא ZL = 230 / 160 = 1.4375Ω (לכל היותר 1.437Ω).'
       },
       {
-        id: 28,
-        category: 'חוק החשמל, לולאת תקלה וסלקטיביות',
-        fromFile: true,
-        source: 'קובץ 1 שאלה 45 / קובץ 2 שאלה 44',
+        id: 18,
+        sourceType: 'bank',
+        category: 'לולאת תקלה וחוק החשמל',
+        source: '📄 תרגול עצמי — שאלה 45 / מאגר 14779 — שאלה 44 (עמ\' 15)',
         image: 'images/panel_plastic.png',
-        imageCaption: 'לוח דירתי מפלסטיק — יש לשמור בשם images/panel_plastic.png',
-        question: 'מהו הערך המרבי של לולאת התקלה המותר בדירה לפי איור הלוח? הלוח מסוג פלסטי, נתיך ח"ח 63A, מא"ז ראשי 1×C40, והמעגל הסופי הגדול ביותר הוא C20.',
+        imageCaption: 'לוח דירתי מפלסטיק (images/panel_plastic.png)',
+        question: 'מהו הערך המרבי של לולאת התקלה המותר בדירה לפי נתוני הלוח הפלסטי שבאיור (ראשי 1xC40, מעגל גדול ביותר C20)?',
         options: [
           'א. 0.55Ω',
           'ב. 0.87Ω',
@@ -954,40 +604,279 @@
           'ד. 3.48Ω'
         ],
         correct: 2,
-        explanation: 'מכיוון שהלוח עשוי פלסטיק (בידוד כפול), אין סכנת קצר לגוף מתכתי בלוח לפני המא"זים הסופיים. לכן קובעים לפי המעגל הסופי הגדול ביותר (C20): לניתוק תוך 5 שניות נדרש Ik ≈ 6.6×20 = 132A, ומכאן ZL ≤ 230 / 132 = 1.74Ω.'
+        explanation: 'מכיוון שהלוח פלסטי (בידוד כפול), קצר לגוף מתרחש רק אחרי המעגלים הסופיים. המעגל הגדול ביותר הוא C20, ולכן ZL_max = 230 / (6.6 × 20) ≈ 1.74Ω.'
+      },
+      {
+        id: 19,
+        sourceType: 'bank',
+        category: 'לולאת תקלה וחוק החשמל',
+        source: '📄 תרגול עצמי — שאלה 22 / מאגר 14779 — שאלה 130 (עמ\' 40)',
+        question: 'האם יש הגבלת זמן תגובה של מבטח במקרה של קצר בין מופע לגוף מאורק?',
+        options: [
+          'א. מבטח חייב לנתק את מעגל התקלה תוך 5 שניות.',
+          'ב. מבטח חייב לנתק את מעגל התקלה תוך 40 מילי-שניות (2 מחזורי זרם).',
+          'ג. מבטח חייב לנתק את מעגל התקלה מיידית (אין הגבלה מספרית).',
+          'ד. מבטח אינו מיועד להגיב לתקלה מסוג זה.'
+        ],
+        correct: 0,
+        explanation: 'לפי תקנות החשמל, במעגל המוגן בפני חשמול ע"י מבטח בלבד (TT / TN), המבטח חייב לנתק קצר לגוף מאורק תוך 5 שניות לכל היותר.'
+      },
+      {
+        id: 20,
+        sourceType: 'bank',
+        category: 'בחירת מבטח וחוק החשמל',
+        source: '📄 מאגר 14779 — שאלה 45 (עמ\' 15)',
+        question: 'מהו קו ההזנה שתתקין (חתך מוליך ומבטח) בלוח דירתי עבור מזגן 1.5 כ"ס הניזון ממתח חד-מופעי 230V במקדם הספק 0.92?',
+        options: [
+          'א. A = 1.5mm², In = B10A',
+          'ב. A = 1.5mm², In = B16A',
+          'ג. A = 1.5mm², In = C10A',
+          'ד. A = 2.5mm², In = C16A'
+        ],
+        correct: 2,
+        explanation: 'זרם העבודה הוא I = (1.5×736)/(230×0.92) ≈ 5.22A. למזגן (עומס מנועי עם זרם התנעה) מתאימים מא"ז אופיין C10A ומוליך 1.5 ממ"ר.'
+      },
+      {
+        id: 21,
+        sourceType: 'bank',
+        category: 'בחירת מבטח וחוק החשמל',
+        source: '📄 מאגר 14779 — שאלה 28 (עמ\' 9)',
+        question: 'המעגל במתקן הביתי מוגן באמצעות מבטח בעל זרם נקוב של 16A. האם מותר להסתעף ממוליך בחתך 2.5 ממ"ר על ידי מוליך בחתך 1.5 ממ"ר מבלי להתקין מבטח נוסף של 10A?',
+        options: [
+          'א. אין שום בעיה, כי מבטח 16A מגן על כל המוליכים עד 2.5 ממ"ר.',
+          'ב. מותר רק אם מוליך 1.5 ממ"ר מזין תאורה בלבד בעומס מתחת ל-10A.',
+          'ג. אסור לרדת בחתך המוליך ללא התקנה של מבטח מתאים בכל מקרה.',
+          'ד. הסתעפות של 2 מוליכים בעלי חתך שונה אסורה אפילו עם התקנת מבטחים.'
+        ],
+        correct: 2,
+        explanation: 'לפי תקנות החשמל, כל ירידה בחתך המוליך מחייבת התקנת מבטח מתאים (10A עבור 1.5 ממ"ר) כדי להגן על המוליך הדק מפני עומס יתר.'
+      },
+      {
+        id: 22,
+        sourceType: 'bank',
+        category: 'בחירת מבטח וחוק החשמל',
+        source: '📄 מאגר 14779 — שאלה 63 (עמ\' 20)',
+        question: 'מעל איזה הספק יש להתקין למנוע מבטח הגנה בפני עומס יתר, המיועד לו בלבד?',
+        options: [
+          'א. 1 HP',
+          'ב. 0.5 HP',
+          'ג. 1 kW',
+          'ד. 1.5 kW'
+        ],
+        correct: 1,
+        explanation: 'לפי תקנות החשמל, כל מנוע שהספקו עולה על 0.5 כ"ס (0.5 HP) חייב במבטח ייעודי להגנה מפני עומס יתר.'
+      },
+      {
+        id: 23,
+        sourceType: 'bank',
+        category: 'בחירת מבטח וחוק החשמל',
+        source: '📄 מאגר 14779 — שאלה 80 (עמ\' 26)',
+        question: 'באילו תנאים מותר להזין באמצעות מעגל סופי אחד מספר מנועים ללא מבטח מיוחד לכל מנוע בנפרד?',
+        options: [
+          'א. הספק כל מנוע לא יעלה על 0.5kW והזרם הנומינלי של המבטח לא יעלה על 10A.',
+          'ב. הספק כל מנוע לא יעלה על 1kW והזרם הנומינלי של המבטח לא יעלה על 10A.',
+          'ג. הספק כל מנוע לא יעלה על 0.5kW והזרם הנומינלי של המבטח לא יעלה על 16A.',
+          'ד. הספק כל מנוע לא יעלה על 1kW והזרם הנומינלי של המבטח לא יעלה על 16A.'
+        ],
+        correct: 2,
+        explanation: 'לפי תקנות החשמל, ניתן להזין מספר מנועים קטנים (עד 0.5kW / 0.5 כ"ס כל אחד) במעגל סופי אחד המוגן במבטח עד 16A.'
+      },
+
+      // ==================== ENRICHMENT QUESTIONS (24–35) ====================
+      {
+        id: 24,
+        sourceType: 'extra',
+        category: 'אופיינים B / C / D',
+        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        image: 'images/curve_bcd.png',
+        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
+        question: 'מהו טווח ההפעלה של המנגנון המגנטי (ניתוק מיידי) במא"ז בעל אופיין B?',
+        options: [
+          'א. 1.13 עד 1.45 פעמים הזרם הנקוב (In)',
+          'ב. 3 עד 5 פעמים הזרם הנקוב (In)',
+          'ג. 5 עד 10 פעמים הזרם הנקוב (In)',
+          'ד. 10 עד 20 פעמים הזרם הנקוב (In)'
+        ],
+        correct: 1,
+        explanation: 'במא"ז אופיין B המנגנון המגנטי מנתק מיידית בטווח 3–5×In, ולכן הוא מתאים לעומסים התנגדותיים, תאורה ומוליכים ארוכים.'
+      },
+      {
+        id: 25,
+        sourceType: 'extra',
+        category: 'אופיינים B / C / D',
+        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        image: 'images/curve_bcd.png',
+        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
+        question: 'מהו טווח ההפעלה של המנגנון המגנטי (ניתוק מיידי) במא"ז בעל אופיין C?',
+        options: [
+          'א. 2 עד 3 פעמים הזרם הנקוב (In)',
+          'ב. 3 עד 5 פעמים הזרם הנקוב (In)',
+          'ג. 5 עד 10 פעמים הזרם הנקוב (In)',
+          'ד. 10 עד 20 פעמים הזרם הנקוב (In)'
+        ],
+        correct: 2,
+        explanation: 'במא"ז אופיין C (הנפוץ ביותר בדירות ומתקנים מסחריים), תחום הניתוק המגנטי הוא 5–10×In — מאפשר זרמי התנעה בינוניים של מזגנים ומנועים קטנים.'
+      },
+      {
+        id: 26,
+        sourceType: 'extra',
+        category: 'אופיינים B / C / D',
+        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        image: 'images/curve_bcd.png',
+        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
+        question: 'מהו טווח ההפעלה המגנטי של מא"ז אופיין D ולאילו צרכנים הוא מיועד?',
+        options: [
+          'א. 10–20×In; מיועד לצרכנים בעלי זרמי התנעה גבוהים במיוחד כגון שנאים, מנועים כבדים ורתכות.',
+          'ב. 3–5×In; מיועד למעגלי תאורה ושקעים ביתיים.',
+          'ג. 5–10×In; מיועד לדודי שמש ותנורי חימום.',
+          'ד. 1.13–1.45×In; מיועד להגנה מפני זרם זליגה.'
+        ],
+        correct: 0,
+        explanation: 'מא"ז אופיין D מנתק מגנטית ב-10–20×In ולכן אינו קופץ בזמן זרם התנעה (Inrush) גבוה של שנאים, רתכות ומנועים תעשייתיים כבדים.'
+      },
+      {
+        id: 27,
+        sourceType: 'extra',
+        category: 'אופיינים B / C / D',
+        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        question: 'מהם זרם אי-ההפעלה (I₁) וזרם ההפעלה (I₂) התקניים של מא"ז ביתי (תקן IEC 60898)?',
+        options: [
+          'א. I₁ = 1.05×In, I₂ = 1.30×In',
+          'ב. I₁ = 1.13×In (לא ינתק תוך שעה), I₂ = 1.45×In (חייב לנתק תוך שעה)',
+          'ג. I₁ = 3×In, I₂ = 5×In',
+          'ד. I₁ = 1.25×In, I₂ = 2.00×In'
+        ],
+        correct: 1,
+        explanation: 'במא"ז ביתי בטמפרטורת כיול 30°C: בזרם 1.13×In המא"ז לא ינתק לפחות שעה, ובזרם 1.45×In המא"ז חייב לנתק תוך שעה לכל היותר.'
+      },
+      {
+        id: 28,
+        sourceType: 'extra',
+        category: 'מבנה המא"ז',
+        source: '💡 שאלת העשרה — מבנה המא"ז',
+        image: 'images/mcb_parts.png',
+        imageCaption: 'מבנה פנימי של מא"ז — חלק 8 (images/mcb_parts.png)',
+        question: 'מה תפקידו של תא כיבוי הקשת (חלק מספר 8) בתוך המא"ז?',
+        options: [
+          'א. להגדיל את זרם הקצר כדי שהמא"ז יקפוץ מהר יותר.',
+          'ב. לפצל, לקרר ולכבות את הקשת החשמלית הנוצרת בעת פתיחת המגעים בזרם קצר.',
+          'ג. לחמם את רצועת הדו-מתכת בזמן עומס יתר.',
+          'ד. לשמש כבורג כוונון לזרם הנקוב של המא"ז.'
+        ],
+        correct: 1,
+        explanation: 'בעת ניתוק קצר נוצרת קשת חשמלית לוהטת בין המגעים. תא כיבוי הקשת (Arc Chute) מושך את הקשת לתוך לוחיות מתכת, מפצל ומקרר אותה עד לכיבוי מהיר ובטוח.'
       },
       {
         id: 29,
-        category: 'חוק החשמל, לולאת תקלה וסלקטיביות',
-        fromFile: true,
-        source: 'קובץ 2 שאלה 2',
-        question: 'עכבת לולאת התקלה שנמדדה במעגל הראשי החד-מופעי של דירת מגורים (C40A, 230V) היא ZL = 0.90Ω. איך התוצאה עונה על דרישות החוק?',
+        sourceType: 'extra',
+        category: 'מאמ"תים (MCCB)',
+        source: '💡 שאלת העשרה — מא"ז מול מאמ"ת',
+        question: 'מהם ההבדלים העיקריים בין מא"ז (MCB) לבין מאמ"ת (MCCB)?',
         options: [
-          'א. התוצאה גבוהה מהערך המרבי המותר, לכן לא ניתן לאשר הפעלת המתקן.',
-          'ב. התוצאה גבוהה מהערך המזערי, לכן כן ניתן לאשר הפעלת המתקן.',
-          'ג. התוצאה נמוכה מהערך המרבי, לכן כן ניתן לאשר הפעלת המתקן.',
-          'ד. התוצאה נמוכה מהערך המזערי, לכן לא ניתן לאשר הפעלת המתקן.'
+          'א. מאמ"ת מיועד לזרמים נקובים גבוהים יותר (עד ~1600A+), בעל כושר ניתוק גבוה יותר וניתן לכוונון הגנה תרמית (Ir) ומגנטית (Im/Ii).',
+          'ב. מא"ז מיועד לתעשייה כבדה ומאמ"ת לדירות מגורים בלבד.',
+          'ג. למאמ"ת אין הגנה תרמית אלא רק הגנה מגנטית.',
+          'ד. מאמ"ת מגן מפני התחשמלות בזרם 30mA ומא"ז לא.'
         ],
         correct: 0,
-        explanation: 'למא"ז C40A הערך המרבי המותר של לולאת התקלה לניתוק תוך 5 שניות הוא כ-0.87Ω (ולניתוק מיידי כ-0.57Ω). מכיוון שנמדד 0.90Ω (גבוה מהמותר), זרם הקצר קטן מדי ולא ניתן לאשר את המתקן.'
+        explanation: 'מאמ"ת (Molded Case Circuit Breaker, תקן IEC 60947-2) נבנה לזרמים גבוהים, כושר ניתוק של עשרות kA, ומאפשר כוונון מדויק של ההגנה התרמית והמגנטית.'
       },
       {
         id: 30,
-        category: 'חוק החשמל, לולאת תקלה וסלקטיביות',
-        fromFile: true,
-        source: 'קובץ 2 שאלות 31 ו-34',
-        image: 'images/selectivity.png',
-        imageCaption: 'אופייני סלקטיביות 63A ו-80A — יש לשמור בשם images/selectivity.png',
-        question: 'מהו עקרון הסלקטיביות ("מדרג הגנות"), ומה מתואר באיור האופיינים של שני המבטחים (63A ו-80A) הנפגשים בזרם Ik max?',
+        sourceType: 'extra',
+        category: 'מבנה המא"ז',
+        source: '💡 שאלת העשרה — סימונים על מא"ז',
+        question: 'מה משמעות המספר [6000] המופיע בתוך מלבן על חזית של מא"ז?',
         options: [
-          'א. מופעלת ההגנה הרחוקה ביותר מהתקלה; באיור יש סלקטיביות מלאה.',
-          'ב. מופעלת רק ההגנה הקרובה ביותר למקום התקלה; באיור מתקיימת סלקטיביות חלקית (זמן) עד Ik max.',
-          'ג. מופעלות כל ההגנות יחד מהראשית עד לתקלה; באיור אין סלקטיביות.',
-          'ד. מופעל ממסר הפחת בלבד; באיור מתקיימת סלקטיביות מלאה.'
+          'א. מספר הפעולות המכניות המרבי של ידית המא"ז.',
+          'ב. כושר הניתוק הנומינלי (Icn) של המא"ז בזרם קצר — 6,000 אמפר (6kA).',
+          'ג. מתח הבידוד המרבי של המא"ז בוולטים.',
+          'ד. ההספק המרבי בוואטים שמותר לחבר למא"ז.'
         ],
         correct: 1,
-        explanation: 'סלקטיביות פירושה שרק המבטח הקרוב ביותר לתקלה ינתק, כדי לא להשבית את שאר המתקן. באיור, עד Ik max קיימת הפרדת זמן (tv) בין ה-63A ל-80A, ומעל Ik max העקומות מתלכדות — זוהי סלקטיביות חלקית.'
+        explanation: 'המספר במלבן מציין את כושר הניתוק הנומינלי Icn באמפרים (6000 = 6kA) — זרם הקצר המרבי שהמא"ז מסוגל לנתק בבטחה בלי להתפוצץ או להינזק.'
+      },
+      {
+        id: 31,
+        sourceType: 'extra',
+        category: 'מאמ"תים (MCCB)',
+        source: '💡 שאלת העשרה — כוונון מאמ"ת',
+        question: 'במאמ"ת (MCCB) הניתן לכוונון, מה מייצגים הכפתורים Ir ו-Im (או Ii)?',
+        options: [
+          'א. Ir — כוונון ההגנה התרמית (זרם עומס יתר ממושך); Im/Ii — כוונון ההגנה המגנטית (ניתוק מיידי בקצר).',
+          'ב. Ir — זרם הזליגה לאדמה; Im — זרם ההתנעה של המנוע.',
+          'ג. Ir — כושר הניתוק המרבי; Im — כושר הניתוק בשירות.',
+          'ד. Ir — עכבת לולאת התקלה; Im — מתח הרשת.'
+        ],
+        correct: 0,
+        explanation: 'Ir (Long-time thermal) מכוון את זרם העבודה התרמי (לרוב 0.7–1.0×In), ו-Im/Ii (Instantaneous magnetic) מכוון את סף הניתוק המיידי בזרם קצר.'
+      },
+      {
+        id: 32,
+        sourceType: 'extra',
+        category: 'אופיינים B / C / D',
+        source: '💡 שאלת העשרה — השפעת טמפרטורה',
+        question: 'כיצד משפיעה טמפרטורת סביבה גבוהה מ-30°C (למשל בתוך לוח חשמל סגור וחם) על פעולת המא"ז?',
+        options: [
+          'א. אין לה כל השפעה על המא"ז.',
+          'ב. רצועת הדו-מתכת מתחממת מהר יותר, ולכן המא"ז ינתק מוקדם יותר בזרם נמוך מהזרם הנקוב (נדרש מקדם הפחתה / Derating).',
+          'ג. המא"ז יוכל לשאת זרם גבוה יותר לפני שינתק.',
+          'ד. רק ההגנה המגנטית תושפע ותנתק מוקדם יותר.'
+        ],
+        correct: 1,
+        explanation: 'מא"זים מכוילים לרוב ל-30°C. בטמפרטורת סביבה גבוהה יותר, הדו-מתכת כבר חמה יותר מראש ולכן תתכופף ותנתק בזרם נמוך מ-In.'
+      },
+      {
+        id: 33,
+        sourceType: 'extra',
+        category: 'מבנה המא"ז',
+        source: '💡 שאלת העשרה — סימונים על מא"ז',
+        question: 'מה משמעות הספרה "3" בתוך ריבוע המופיעה מתחת לכושר הניתוק [6000] על חזית המא"ז?',
+        options: [
+          'א. מא"ז תלת-פאזי (3 קטבים).',
+          'ב. דרגת הגבלת אנרגיה (Energy Limiting Class 3) — הגבלה גבוהה של אנרגיית הקצר (I²t) העוברת למוליכים.',
+          'ג. זמן הניתוק המרבי בשניות.',
+          'ד. אופיין מגנטי פי 3.'
+        ],
+        correct: 1,
+        explanation: 'Class 3 היא דרגת הגבלת האנרגיה הגבוהה ביותר במא"זים — המשמעות היא שהמא"ז מנתק את הקצר מהר מאוד ומקטין משמעותית את אנרגיית החום (I²t) שעוברת בכבל.'
+      },
+      {
+        id: 34,
+        sourceType: 'extra',
+        category: 'מאמ"תים (MCCB)',
+        source: '💡 שאלת העשרה — כושר ניתוק במאמ"ת',
+        question: 'מה ההבדל בין Icu לבין Ics בנתוני מאמ"ת (MCCB)?',
+        options: [
+          'א. Icu הוא כושר הניתוק המרבי המוחלט (לאחריו המפסק עלול לצאת משימוש); Ics הוא כושר הניתוק בשירות (לאחריו המפסק ממשיך לעבוד כרגיל).',
+          'ב. Icu מתייחס לזרם ישר ו-Ics לזרם חילופין.',
+          'ג. Ics תמיד גדול יותר מ-Icu.',
+          'ד. Icu הוא זרם עומס יתר ו-Ics הוא זרם קצר.'
+        ],
+        correct: 0,
+        explanation: 'Icu (Ultimate Breaking Capacity) הוא הזרם המרבי שהמאמ"ת מנתק בבטחה פעם אחת/פעמיים ללא סכנה, ואילו Ics (Service Breaking Capacity) הוא הזרם שלאחר ניתוקו המפסק נותר תקין להמשך עבודה.'
+      },
+      {
+        id: 35,
+        sourceType: 'extra',
+        category: 'לולאת תקלה וחוק החשמל',
+        source: '💡 שאלת העשרה — בטיחות בחשמל',
+        question: 'מדוע מא"ז (MCB) אינו יכול להחליף ממסר פחת (RCD) כהגנה בפני התחשמלות במגע ישיר?',
+        options: [
+          'א. כי מא"ז פועל רק במתח תלת-פאזי.',
+          'ב. כי זרם זליגה קטלני דרך גוף האדם (כ-30mA) קטן בהרבה מהזרם הנקוב של המא"ז (למשל 16A), ולכן המא"ז כלל לא יזהה אותו ולא ינתק.',
+          'ג. כי למא"ז אין מנגנון מגנטי.',
+          'ד. כי מא"ז מנתק רק את מוליך האפס.'
+        ],
+        correct: 1,
+        explanation: 'מא"ז מגן על המוליכים והציוד מפני עומס יתר וקצר (אמפרים ועשרות/מאות אמפרים), בעוד ממסר פחת מזהה זרם דלף זעיר של 30mA (0.03A) ומנתק תוך אלפיות שנייה להצלת חיי אדם.'
       }
+    ];
+
+    const SOURCE_FILTERS = [
+      { id: 'bank', label: '📄 רק מהמאגרים (23 שאלות)', desc: 'שאלות מקוריות מהקבצים שלך לפי הסדר' },
+      { id: 'all', label: '📚 הכל: מאגרים + העשרה (35 שאלות)', desc: '23 שאלות המאגר ראשונות + 12 העשרה' },
+      { id: 'extra', label: '💡 רק שאלות העשרה (12 שאלות)', desc: 'העמקה באופיינים, מאמ"תים וסימונים' }
     ];
 
     const CATEGORIES = [
@@ -1016,7 +905,7 @@
     // =========================================================================
     // 4. APPLICATION STATE
     // =========================================================================
-    let activeCategory = 'הכל';
+    let activeSourceFilter = 'bank'; // DEFAULT: Authentic exam bank questions FIRST!
     let isShuffled = false;
     let isExamMode = false; // false = instant feedback, true = exam mode
     let activeQuestions = [];
@@ -1062,27 +951,27 @@
     function renderCategoryPills() {
       const container = document.getElementById('categoryPills');
       container.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const count = cat === 'הכל'
-          ? QUESTIONS.length
-          : cat === 'שאלות מהקבצים בלבד'
-            ? QUESTIONS.filter(q => q.fromFile).length
-            : QUESTIONS.filter(q => q.category === cat).length;
-
-        const isActive = cat === activeCategory;
+    function renderSourceFilters() {
+      const container = document.getElementById('sourceFilterBar');
+      container.innerHTML = '';
+      SOURCE_FILTERS.forEach(f => {
+        const isActive = f.id === activeSourceFilter;
         const btn = document.createElement('button');
-        btn.onclick = () => selectCategory(cat);
+        btn.onclick = () => selectSourceFilter(f.id);
         btn.className = isActive
-          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-md shadow-sky-600/20 transition'
-          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-sky-500/60 hover:text-white transition';
-        btn.innerHTML = `${cat} <span class="opacity-75 text-xs">(${count})</span>`;
+          ? 'text-right p-3 rounded-xl border border-sky-400 bg-sky-600/25 text-white shadow-md shadow-sky-600/15 transition'
+          : 'text-right p-3 rounded-xl border border-slate-700/80 bg-slate-800/70 text-slate-300 hover:border-sky-500/60 hover:text-white transition';
+        btn.innerHTML = `
+          <div class="text-xs sm:text-sm font-bold">${f.label}</div>
+          <div class="text-[11px] ${isActive ? 'text-sky-200' : 'text-slate-400'} mt-0.5">${f.desc}</div>
+        `;
         container.appendChild(btn);
       });
     }
 
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategoryPills();
+    function selectSourceFilter(filterId) {
+      activeSourceFilter = filterId;
+      renderSourceFilters();
       buildQuestionSet();
     }
 
@@ -1112,10 +1001,10 @@
         activeQuestions = isShuffled ? shuffleArray(customList) : [...customList];
       } else {
         let filtered = QUESTIONS;
-        if (activeCategory === 'שאלות מהקבצים בלבד') {
-          filtered = QUESTIONS.filter(q => q.fromFile);
-        } else if (activeCategory !== 'הכל') {
-          filtered = QUESTIONS.filter(q => q.category === activeCategory);
+        if (activeSourceFilter === 'bank') {
+          filtered = QUESTIONS.filter(q => q.sourceType === 'bank');
+        } else if (activeSourceFilter === 'extra') {
+          filtered = QUESTIONS.filter(q => q.sourceType === 'extra');
         }
         activeQuestions = isShuffled ? shuffleArray(filtered) : [...filtered];
       }
@@ -1192,7 +1081,11 @@
       if (!q) return;
 
       document.getElementById('qCategoryBadge').textContent = q.category;
-      document.getElementById('qSourceBadge').textContent = `מקור: ${q.source}`;
+      const sourceBadge = document.getElementById('qSourceBadge');
+      sourceBadge.textContent = q.source;
+      sourceBadge.className = q.sourceType === 'bank'
+        ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+        : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
       document.getElementById('qText').textContent = `${currentIndex + 1}. ${q.question}`;
 
       // Handle image
@@ -1494,7 +1387,7 @@
     // 10. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      renderCategoryPills();
+      renderSourceFilters();
       buildQuestionSet();
       initPartsExercise();
     });
