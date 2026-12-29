@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>סימולטור מתקני חשמל — מא"זים ומאמ"תים</title>
+  <title>סימולטור מתקני חשמל — מא"זים ומאמ"תים (v2.1)</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,14 +19,6 @@
         extend: {
           fontFamily: {
             sans: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              950: '#070d19',
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-            }
           }
         }
       }
@@ -36,7 +28,7 @@
   <style>
     body {
       font-family: 'Heebo', 'Rubik', system-ui, -apple-system, sans-serif;
-      background-color: #070d19;
+      background-color: #0b1120;
       background-image:
         radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
         radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.06), transparent 35%);
@@ -44,13 +36,12 @@
       min-height: 100vh;
     }
 
-    /* Smooth custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0f172a;
+      background: #0b1120;
     }
     ::-webkit-scrollbar-thumb {
       background: #334155;
@@ -61,10 +52,10 @@
     }
 
     .fade-in {
-      animation: fadeIn 0.25s ease-out;
+      animation: fadeIn 0.22s ease-out;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
@@ -72,63 +63,65 @@
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b1120]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
-          <!-- Circuit Breaker Icon -->
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
-            סימולטור מתקני חשמל — מא"זים ומאמ"תים
-          </h1>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              סימולטור מתקני חשמל — מא"זים ומאמ"תים
+            </h1>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono">
+              v2.1
+            </span>
+          </div>
           <p class="text-xs sm:text-sm text-slate-400">
-            אופיינים B/C/D • מבנה המא"ז • כוונון מאמ"תים (MCCB) • לולאת תקלה וסלקטיביות
+            אופיינים B/C/D • מבנה המא"ז • כיוונון מאמ"תים (MCCB) • לולאת תקלה וסלקטיביות
           </p>
         </div>
       </div>
 
-      <!-- Mode Switcher Tabs -->
-      <nav class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 self-start md:self-auto w-full md:w-auto">
+      <!-- Main Navigation Tabs -->
+      <nav class="flex bg-[#111827] p-1 rounded-xl border border-slate-800 w-full lg:w-auto">
         <button id="tabBtnQuiz" onclick="switchTab('quiz')"
-          class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md">
-          📝 מבחן אמריקאי (35 שאלות)
+          class="flex-1 lg:flex-none px-4 py-2.5 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md">
+          📝 מבחן שאלות אמריקאיות
         </button>
         <button id="tabBtnParts" onclick="switchTab('parts')"
-          class="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white">
-          🔧 זהה וסדר 8 חלקי המא"ז
+          class="flex-1 lg:flex-none px-4 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white">
+          🔧 זהה וסדר את חלקי המא"ז (1–8)
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTAINER ==================== -->
+  <!-- ==================== MAIN CONTENT ==================== -->
   <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
 
-    <!-- ==================== TAB 1: MULTIPLE CHOICE QUIZ ==================== -->
-    <section id="sectionQuiz" class="space-y-6 fade-in">
+    <!-- ==================== TAB 1: MULTIPLE-CHOICE QUIZ ==================== -->
+    <section id="sectionQuiz" class="space-y-5 fade-in">
 
-      <!-- Source Filter Bar & Settings -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <!-- Filters & Controls Card -->
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+        <!-- Top Row: Source Filter Title + Control Buttons -->
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">בחר מקור שאלות:</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">סינון לפי מקור שאלות:</span>
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Shuffle Toggle -->
             <button id="btnShuffle" onclick="toggleShuffle()"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-sky-500 hover:text-white transition flex items-center gap-1.5">
               <span>🔀</span>
               <span id="shuffleLabel">ערבב שאלות: כבוי</span>
             </button>
-            <!-- Exam / Practice Mode Toggle -->
             <button id="btnMode" onclick="toggleExamMode()"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600/50 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition flex items-center gap-1.5">
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/50 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition flex items-center gap-1.5">
               <span>⚡</span>
               <span id="modeLabel">מצב: תרגול מיידי</span>
             </button>
-            <!-- Reset Quiz -->
             <button onclick="resetQuiz()"
               class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/80 text-slate-300 hover:border-amber-500 hover:text-amber-300 transition">
               🔄 התחל מחדש
@@ -136,19 +129,25 @@
           </div>
         </div>
 
-        <!-- 3 Source Filter Mode Buttons -->
+        <!-- 3 Prominent Source Filter Buttons -->
         <div id="sourceFilterBar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+        <!-- Secondary Topic Filter Pills -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-2">
+          <span class="text-xs font-bold text-slate-400 block">סינון משני לפי נושא:</span>
+          <div id="topicFilterBar" class="flex flex-wrap gap-2"></div>
+        </div>
       </div>
 
       <!-- Progress & Live Stats Bar -->
-      <div id="statsBar" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="statsBar" class="bg-[#111827] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-4 text-sm">
           <span class="font-bold text-white">
             שאלה <span id="qCurrentNum" class="text-sky-400">1</span> מתוך <span id="qTotalNum">23</span>
           </span>
           <span class="text-slate-600">|</span>
           <span id="liveScoreContainer" class="text-slate-300">
-            ציון נוכחי: <strong id="liveScore" class="text-emerald-400">0</strong> / <span id="liveAnswered">0</span>
+            ציון נוכחי: <strong class="text-emerald-400">0</strong> / 0
           </span>
         </div>
         <div class="w-full sm:w-64 bg-slate-800 rounded-full h-2.5 overflow-hidden">
@@ -157,11 +156,11 @@
       </div>
 
       <!-- Question Card -->
-      <div id="quizCard" class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
+      <div id="quizCard" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
         <!-- Badges Row -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="qCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30"></span>
-          <span id="qSourceBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700"></span>
+          <span id="qSourceBadge" class="px-3 py-1 rounded-full text-xs font-bold border"></span>
         </div>
 
         <!-- Question Text -->
@@ -169,12 +168,10 @@
 
         <!-- Optional Image Area -->
         <div id="qImageWrapper" class="hidden">
-          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col items-center gap-2">
-            <div id="qImageContainer" class="w-full max-w-xl flex justify-center cursor-zoom-in group relative" onclick="openCurrentImageModal()">
-              <!-- Populated dynamically with <img> or fallback SVG -->
-            </div>
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col items-center gap-2">
+            <div id="qImageContainer" class="w-full max-w-xl flex justify-center cursor-zoom-in group relative" onclick="openCurrentImageModal()"></div>
             <div class="flex flex-wrap items-center justify-between w-full max-w-xl text-xs text-slate-400 pt-1 gap-2">
-              <span id="qImageCaption"></span>
+              <span id="qImageCaption" class="font-mono text-[11px]"></span>
               <span class="text-sky-400 font-medium">🔍 לחץ על התמונה להגדלה</span>
             </div>
           </div>
@@ -207,8 +204,17 @@
         </div>
       </div>
 
+      <!-- Empty Filter State -->
+      <div id="emptyStateCard" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-8 text-center space-y-3">
+        <div class="text-4xl">🔍</div>
+        <h3 class="text-lg font-bold text-white">אין שאלות התואמות לשילוב הסינון הנוכחי</h3>
+        <button onclick="selectTopicFilter('הכל')" class="px-5 py-2 rounded-xl text-sm font-bold bg-sky-600 hover:bg-sky-500 text-white transition">
+          הצג את כל הנושאים
+        </button>
+      </div>
+
       <!-- End-of-Quiz Summary Panel -->
-      <div id="summaryCard" class="hidden bg-slate-900/95 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
+      <div id="summaryCard" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 fade-in">
         <div class="text-center space-y-3">
           <div id="summaryEmoji" class="text-5xl">🏆</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">סיכום המבחן</h2>
@@ -216,17 +222,17 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
-          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-center">
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-4 text-center">
             <div class="text-xs text-slate-400 mb-1">ציון סופי</div>
             <div id="summaryPercent" class="text-3xl font-extrabold text-sky-400">0%</div>
           </div>
-          <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4 text-center">
+          <div class="bg-[#0b1120] border border-emerald-500/30 rounded-xl p-4 text-center">
             <div class="text-xs text-slate-400 mb-1">תשובות נכונות</div>
             <div id="summaryCorrect" class="text-3xl font-extrabold text-emerald-400">0</div>
           </div>
-          <div class="bg-slate-950/80 border border-rose-500/30 rounded-xl p-4 text-center">
+          <div class="bg-[#0b1120] border border-red-500/30 rounded-xl p-4 text-center">
             <div class="text-xs text-slate-400 mb-1">טעויות / לא נענו</div>
-            <div id="summaryWrong" class="text-3xl font-extrabold text-rose-400">0</div>
+            <div id="summaryWrong" class="text-3xl font-extrabold text-red-400">0</div>
           </div>
         </div>
 
@@ -241,18 +247,17 @@
           </button>
         </div>
 
-        <!-- Review Wrong Answers List -->
         <div id="wrongReviewContainer" class="hidden space-y-4 pt-4 border-t border-slate-800">
-          <h3 class="text-lg font-bold text-rose-400">סקירת שאלות שטעית בהן:</h3>
+          <h3 class="text-lg font-bold text-red-400">סקירת שאלות שטעית בהן:</h3>
           <div id="wrongReviewList" class="space-y-3"></div>
         </div>
       </div>
 
     </section>
 
-    <!-- ==================== TAB 2: MCB 8 PARTS INTERACTIVE ==================== -->
+    <!-- ==================== TAB 2: MCB 8 PARTS LAB ==================== -->
     <section id="sectionParts" class="hidden space-y-6 fade-in">
-      <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-white">זיהוי וסידור 8 חלקי המא"ז (MCB)</h2>
@@ -263,32 +268,34 @@
           <div id="partsScoreBadge" class="hidden px-4 py-2 rounded-xl font-extrabold text-sm border"></div>
         </div>
 
-        <!-- Split Layout -->
+        <!-- Responsive Side-by-Side Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Left/Top: Image of MCB Parts -->
-          <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center gap-3">
-            <div id="partsImageContainer" class="w-full flex justify-center cursor-zoom-in" onclick="openPartsImageModal()">
-              <!-- Loaded dynamically with images/mcb_parts.png or fallback SVG -->
-            </div>
+          <!-- Right column (in RTL): Diagram -->
+          <div class="lg:col-span-5 bg-[#0b1120] border border-slate-800 rounded-2xl p-4 flex flex-col items-center gap-3">
+            <div id="partsImageContainer" class="w-full flex justify-center cursor-zoom-in" onclick="openPartsImageModal()"></div>
             <div class="w-full flex items-center justify-between text-xs text-slate-400 pt-1">
               <span>תרשים מבנה פנימי של מא"ז (1–8)</span>
               <span class="text-sky-400 font-medium">🔍 לחץ להגדלה</span>
             </div>
           </div>
 
-          <!-- Right/Bottom: 8 Numbered Dropdowns -->
+          <!-- Left column (in RTL): 8 Numbered Dropdowns -->
           <div class="lg:col-span-7 space-y-3">
             <div id="partsRowsContainer" class="space-y-3"></div>
 
             <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800">
               <button onclick="checkPartsAnswers()"
-                class="px-6 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">
+                class="px-5 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">
                 ✅ בדוק תשובות
               </button>
               <button onclick="resetPartsExercise()"
                 class="px-5 py-3 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                 🔀 אפס וערבב אפשרויות
+              </button>
+              <button onclick="showFullPartsSolution()"
+                class="px-5 py-3 rounded-xl text-sm font-bold bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 transition">
+                👁️ הצג פתרון מלא
               </button>
             </div>
           </div>
@@ -300,49 +307,210 @@
 
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeImageModal()">
-    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow-2xl" onclick="event.stopPropagation()">
+    <div class="relative max-w-4xl w-full bg-[#111827] border border-slate-700 rounded-2xl p-4 shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
         <span id="modalCaption" class="text-sm font-bold text-slate-200"></span>
-        <button onclick="closeImageModal()" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-bold transition flex items-center justify-center">
+        <button onclick="closeImageModal()" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-red-600 text-white font-bold transition flex items-center justify-center">
           ✕
         </button>
       </div>
-      <div id="modalContent" class="flex justify-center items-center max-h-[75vh] overflow-auto bg-slate-950 rounded-xl p-3"></div>
+      <div id="modalContent" class="flex justify-center items-center max-h-[75vh] overflow-auto bg-[#0b1120] rounded-xl p-3"></div>
     </div>
   </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     // =========================================================================
-    // 2. QUESTION BANK (23 AUTHENTIC BANK QUESTIONS FIRST + 12 ENRICHMENT)
+    // 1. INLINE SVG FALLBACKS (USED AUTOMATICALLY IF PNG FILE IS MISSING)
+    // =========================================================================
+    function getFallbackSVG(imagePath) {
+      if (imagePath.includes('curve_bcd')) {
+        return `
+          <svg viewBox="0 0 460 300" class="w-full max-w-md rounded-xl bg-slate-900 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+            <rect width="460" height="300" fill="#0f172a" rx="10"/>
+            <text x="230" y="24" fill="#e2e8f0" font-size="14" font-weight="bold" text-anchor="middle">אופייני זרם-זמן למא"ז — דגמים B, C, D</text>
+            <g stroke="#1e293b" stroke-width="1">
+              <line x1="65" y1="45" x2="65" y2="255"/><line x1="145" y1="45" x2="145" y2="255"/>
+              <line x1="225" y1="45" x2="225" y2="255"/><line x1="305" y1="45" x2="305" y2="255"/>
+              <line x1="385" y1="45" x2="385" y2="255"/>
+              <line x1="65" y1="75" x2="425" y2="75"/><line x1="65" y1="120" x2="425" y2="120"/>
+              <line x1="65" y1="165" x2="425" y2="165"/><line x1="65" y1="210" x2="425" y2="210"/>
+            </g>
+            <line x1="65" y1="255" x2="430" y2="255" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="65" y1="255" x2="65" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Thermal curve band -->
+            <path d="M 80 50 Q 95 130 165 165 L 165 242 L 195 242 L 195 170 Q 115 135 96 50 Z" fill="rgba(56,189,248,0.32)" stroke="#38bdf8" stroke-width="1.5"/>
+            <!-- C band -->
+            <path d="M 195 170 L 255 182 L 255 242 L 195 242 Z" fill="rgba(16,185,129,0.32)" stroke="#10b981" stroke-width="1.5"/>
+            <!-- D band -->
+            <path d="M 255 182 L 325 192 L 325 242 L 255 242 Z" fill="rgba(245,158,11,0.32)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="180" y="220" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">B</text>
+            <text x="225" y="220" fill="#10b981" font-size="14" font-weight="bold" text-anchor="middle">C</text>
+            <text x="290" y="220" fill="#f59e0b" font-size="14" font-weight="bold" text-anchor="middle">D</text>
+            <text x="140" y="88" fill="#cbd5e1" font-size="11">הגנה תרמית (דו-מתכת)</text>
+            <text x="335" y="160" fill="#cbd5e1" font-size="11">הגנה מגנטית (קצר)</text>
+            <text x="85" y="272" fill="#94a3b8" font-size="10" text-anchor="middle">1×In</text>
+            <text x="165" y="272" fill="#38bdf8" font-size="10" text-anchor="middle">3–5</text>
+            <text x="225" y="272" fill="#10b981" font-size="10" text-anchor="middle">5–10</text>
+            <text x="290" y="272" fill="#f59e0b" font-size="10" text-anchor="middle">10–20</text>
+            <text x="250" y="292" fill="#cbd5e1" font-size="11" text-anchor="middle">כופל זרם נקוב (I / In)</text>
+            <text x="22" y="150" fill="#cbd5e1" font-size="11" transform="rotate(-90 22 150)" text-anchor="middle">זמן ניתוק (שניות)</text>
+          </svg>`;
+      }
+
+      if (imagePath.includes('curve_b20')) {
+        return `
+          <svg viewBox="0 0 460 300" class="w-full max-w-md rounded-xl bg-slate-900 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+            <rect width="460" height="300" fill="#0f172a" rx="10"/>
+            <text x="230" y="24" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">אופיין זרם-זמן — מא"ז דגם B</text>
+            <g stroke="#1e293b" stroke-width="1">
+              <line x1="70" y1="45" x2="70" y2="250"/><line x1="145" y1="45" x2="145" y2="250"/>
+              <line x1="220" y1="45" x2="220" y2="250"/><line x1="295" y1="45" x2="295" y2="250"/>
+              <line x1="370" y1="45" x2="370" y2="250"/>
+              <line x1="70" y1="85" x2="420" y2="85"/><line x1="70" y1="130" x2="420" y2="130"/>
+              <line x1="70" y1="175" x2="420" y2="175"/><line x1="70" y1="215" x2="420" y2="215"/>
+            </g>
+            <line x1="70" y1="250" x2="425" y2="250" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="70" y1="250" x2="70" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M 88 50 Q 112 130 220 170 L 220 242 L 295 242 L 295 182 Q 145 140 112 50 Z" fill="rgba(56,189,248,0.3)" stroke="#38bdf8" stroke-width="2"/>
+            <!-- 2xIn marker -->
+            <circle cx="145" cy="132" r="4.5" fill="#10b981"/>
+            <text x="155" y="122" fill="#10b981" font-size="11" font-weight="bold">2×In ≈ 20s (תרמי)</text>
+            <!-- 4xIn marker -->
+            <circle cx="257" cy="195" r="4.5" fill="#f59e0b"/>
+            <text x="267" y="185" fill="#f59e0b" font-size="11" font-weight="bold">4×In ≤ 2s (מגנטי)</text>
+            <text x="70" y="268" fill="#94a3b8" font-size="10" text-anchor="middle">1</text>
+            <text x="145" y="268" fill="#10b981" font-size="10" text-anchor="middle">2</text>
+            <text x="220" y="268" fill="#38bdf8" font-size="10" text-anchor="middle">3</text>
+            <text x="257" y="268" fill="#f59e0b" font-size="10" text-anchor="middle">4</text>
+            <text x="295" y="268" fill="#38bdf8" font-size="10" text-anchor="middle">5</text>
+            <text x="370" y="268" fill="#94a3b8" font-size="10" text-anchor="middle">10</text>
+            <text x="250" y="290" fill="#cbd5e1" font-size="11" text-anchor="middle">כופל זרם נומינלי In</text>
+          </svg>`;
+      }
+
+      if (imagePath.includes('mcb_parts')) {
+        return `
+          <svg viewBox="0 0 360 390" class="w-full max-w-sm rounded-xl bg-slate-900 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="390" fill="#0f172a" rx="12"/>
+            <text x="180" y="24" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle">חתך פנימי של מא"ז (חלקים 1–8)</text>
+            <!-- Outer casing -->
+            <rect x="65" y="42" width="230" height="325" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
+            <!-- 1. Toggle Handle -->
+            <path d="M 65 135 L 30 115 L 38 95 L 72 115 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="38" cy="76" r="13" fill="#0284c7"/><text x="38" y="81" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+            <!-- 2. Operating Mechanism -->
+            <rect x="92" y="102" width="62" height="44" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+            <circle cx="123" cy="82" r="13" fill="#0284c7"/><text x="123" y="87" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">2</text>
+            <!-- 3. Contacts -->
+            <line x1="110" y1="172" x2="152" y2="205" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="155" cy="208" r="5" fill="#fbbf24"/>
+            <circle cx="96" cy="212" r="13" fill="#0284c7"/><text x="96" y="217" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">3</text>
+            <!-- 4. Terminals (top & bottom) -->
+            <rect x="238" y="54" width="42" height="28" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="238" y="324" width="42" height="28" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+            <circle cx="318" cy="68" r="13" fill="#0284c7"/><text x="318" y="73" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">4</text>
+            <!-- 5. Bimetal strip -->
+            <rect x="224" y="175" width="12" height="72" rx="3" fill="#10b981" stroke="#34d399" stroke-width="1.5"/>
+            <circle cx="272" cy="210" r="13" fill="#0284c7"/><text x="272" y="215" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">5</text>
+            <!-- 6. Calibration screw -->
+            <rect x="184" y="112" width="24" height="12" rx="2" fill="#94a3b8"/>
+            <circle cx="196" cy="88" r="13" fill="#0284c7"/><text x="196" y="93" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">6</text>
+            <!-- 7. Electromagnet / Solenoid -->
+            <rect x="186" y="150" width="30" height="44" rx="4" fill="#7c3aed" stroke="#a78bfa" stroke-width="1.5"/>
+            <line x1="186" y1="160" x2="216" y2="160" stroke="#ddd6fe" stroke-width="1.5"/>
+            <line x1="186" y1="172" x2="216" y2="172" stroke="#ddd6fe" stroke-width="1.5"/>
+            <line x1="186" y1="184" x2="216" y2="184" stroke="#ddd6fe" stroke-width="1.5"/>
+            <circle cx="268" cy="156" r="13" fill="#0284c7"/><text x="268" y="161" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">7</text>
+            <!-- 8. Arc Chute -->
+            <g stroke="#ef4444" stroke-width="2.5">
+              <line x1="110" y1="275" x2="185" y2="275"/><line x1="110" y1="288" x2="185" y2="288"/>
+              <line x1="110" y1="301" x2="185" y2="301"/><line x1="110" y1="314" x2="185" y2="314"/>
+              <line x1="110" y1="327" x2="185" y2="327"/>
+            </g>
+            <circle cx="148" cy="348" r="13" fill="#0284c7"/><text x="148" y="353" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">8</text>
+          </svg>`;
+      }
+
+      if (imagePath.includes('pkzm0')) {
+        return `
+          <svg viewBox="0 0 340 240" class="w-full max-w-sm rounded-xl bg-slate-900 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+            <rect width="340" height="240" fill="#0f172a" rx="10"/>
+            <rect x="85" y="25" width="170" height="190" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+            <text x="170" y="50" fill="#0284c7" font-size="15" font-weight="bold" text-anchor="middle">EATON PKZM0-10</text>
+            <rect x="108" y="72" width="52" height="34" rx="4" fill="#ef4444"/><text x="134" y="94" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">0</text>
+            <rect x="180" y="72" width="52" height="34" rx="4" fill="#1e293b"/><text x="206" y="94" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">I</text>
+            <circle cx="170" cy="154" r="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <line x1="170" y1="154" x2="184" y2="140" stroke="#0f172a" stroke-width="3"/>
+            <text x="170" y="198" fill="#334155" font-size="11" font-weight="bold" text-anchor="middle">כיוונון תרמי (מפסק מנוע)</text>
+          </svg>`;
+      }
+
+      if (imagePath.includes('panel_plastic')) {
+        return `
+          <svg viewBox="0 0 420 220" class="w-full max-w-md rounded-xl bg-slate-900 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="220" fill="#0f172a" rx="10"/>
+            <text x="210" y="24" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle">לוח דירתי מפלסטיק (בידוד כפול)</text>
+            <rect x="30" y="42" width="360" height="156" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="48" y="65" width="76" height="54" rx="6" fill="#0284c7"/><text x="86" y="90" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">ראשי</text><text x="86" y="106" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle">1×C40A</text>
+            <rect x="138" y="65" width="84" height="54" rx="6" fill="#059669"/><text x="180" y="90" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">מפסק מגן</text><text x="180" y="106" fill="#d1fae5" font-size="11" font-weight="bold" text-anchor="middle">40A / 30mA</text>
+            <rect x="238" y="65" width="44" height="54" rx="5" fill="#f59e0b"/><text x="260" y="97" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">C20</text>
+            <rect x="288" y="65" width="42" height="54" rx="5" fill="#334155"/><text x="309" y="97" fill="#fff" font-size="11" text-anchor="middle">C16</text>
+            <rect x="336" y="65" width="42" height="54" rx="5" fill="#334155"/><text x="357" y="97" fill="#fff" font-size="11" text-anchor="middle">C10</text>
+            <text x="210" y="168" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">המעגל הסופי הגדול ביותר בלוח: C20A</text>
+          </svg>`;
+      }
+
+      if (imagePath.includes('selectivity')) {
+        return `
+          <svg viewBox="0 0 420 260" class="w-full max-w-md rounded-xl bg-slate-900 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="260" fill="#0f172a" rx="10"/>
+            <text x="210" y="24" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle">אופייני סלקטיביות — 63A מול 80A</text>
+            <line x1="60" y1="220" x2="390" y2="220" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="60" y1="220" x2="60" y2="40" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M 110 55 Q 118 130 185 150 L 185 205 L 365 205" fill="none" stroke="#10b981" stroke-width="3"/>
+            <path d="M 145 55 Q 155 120 245 140 L 245 178 L 285 178 L 285 205" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <text x="108" y="48" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">63A</text>
+            <text x="150" y="48" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">80A</text>
+            <line x1="285" y1="178" x2="285" y2="220" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <text x="285" y="236" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">Ik,max</text>
+            <text x="230" y="196" fill="#cbd5e1" font-size="10">הפרש זמן tv</text>
+          </svg>`;
+      }
+
+      return `<div class="p-6 text-center text-slate-400 text-sm">תרשים לא נמצא (${imagePath})</div>`;
+    }
+
+    // =========================================================================
+    // 2. QUESTION BANK (23 ORIGINAL EXAM BANK QUESTIONS + 12 ENRICHMENT)
     // =========================================================================
     const QUESTIONS = [
-      // ==================== BANK QUESTIONS (1–23) ====================
+      // ==================== 23 ORIGINAL EXAM BANK QUESTIONS ====================
       {
         id: 1,
         sourceType: 'bank',
-        category: 'אופיינים B / C / D',
-        source: '📄 תרגול עצמי — שאלה 1 / מאגר 14779 — שאלה 35',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 1 | מאגר 14779 — שאלה 35',
         image: 'images/curve_bcd.png',
-        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
+        imageCaption: 'images/curve_bcd.png — אופייני מא"ז B, C, D',
         question: 'נתון איור - אופיין של מא"ז. הסבר את עקרון הפעולה של ההגנה התרמית באופיין:',
         options: [
           'א. ככל שהערך של זרם יתר גדול יותר - זמן הניתוק קצר יותר.',
-          'ב. ככל שהערך של זרם יתר גדול יותר - זמן הניתוק ארוך יותר.',
+          'ב. ככל שהערך של הזרם יתר גדול יותר - זמן ניתוק ארוך יותר.',
           'ג. ככל שהערך של זרם קצר גדול יותר - זמן הניתוק קצר יותר.',
           'ד. ככל שהערך של זרם קצר גדול יותר - זמן הניתוק ארוך יותר.'
         ],
         correct: 0,
-        explanation: 'ההגנה התרמית (דו-מתכת) פועלת באופיין זמן הפוך — ככל שזרם העומס היתר גדול יותר, ההתחממות מהירה יותר וזמן הניתוק מתקצר.'
+        explanation: 'ההגנה התרמית (מנגנון הדו-מתכת) פועלת באופיין זמן הפוך: ככל שזרם העומס היתר גדול יותר, ההתחממות מהירה יותר וזמן הניתוק מתקצר.'
       },
       {
         id: 2,
         sourceType: 'bank',
-        category: 'אופיינים B / C / D',
-        source: '📄 תרגול עצמי — שאלה 2 (עמ\' 2)',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 2',
         image: 'images/curve_b20.png',
-        imageCaption: 'אופיין זרם-זמן מא"ז דגם B (images/curve_b20.png)',
-        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 80A, תוך כמה זמן ואיזה תחום הגנה הופעל?',
+        imageCaption: 'images/curve_b20.png — אופיין זרם-זמן מא"ז דגם B',
+        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 80A, תוך כמה זמן ואיזו תחום הגנה הופעל?',
         options: [
           'א. המבטח יופעל תוך 2 שניות - תחום הגנה מגנטי.',
           'ב. המבטח יופעל תוך 2 שניות - תחום הגנה תרמי.',
@@ -350,16 +518,16 @@
           'ד. המבטח יופעל תוך 8 שניות - תחום הגנה מגנטי.'
         ],
         correct: 0,
-        explanation: 'כופל הזרם הוא 80/20 = 4·In. בדגם B התחום המגנטי הוא 3–5·In, ולכן בכופל 4 נכנסים לתחום ההגנה המגנטי (ניתוק מהיר עד 2 שניות ומטה).'
+        explanation: 'כופל הזרם הנומינלי הוא 80A / 20A = 4×In. במא"ז מסוג B תחום ההגנה המגנטי הוא 3–5×In, ולכן כופל 4 נופל בתחום ההגנה המגנטי (ניתוק מהיר עד 2 שניות ומטה).'
       },
       {
         id: 3,
         sourceType: 'bank',
-        category: 'אופיינים B / C / D',
-        source: '📄 תרגול עצמי — שאלה 9 / מאגר 14779 — שאלה 36',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 9 | מאגר 14779 — שאלה 36',
         image: 'images/curve_b20.png',
-        imageCaption: 'אופיין זרם-זמן מא"ז דגם B (images/curve_b20.png)',
-        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 40A, תוך כמה זמן ואיזה תחום הגנה הופעל?',
+        imageCaption: 'images/curve_b20.png — אופיין זרם-זמן מא"ז דגם B',
+        question: 'לפניך איור של אופיין זרם-זמן של מא"ז מסוג B, בעל זרם נקוב של 20A. במקרה של הופעת זרם של 40A, תוך כמה זמן ואיזו תחום הגנה הופעל?',
         options: [
           'א. המבטח יופעל תוך 40 שניות - תחום הגנה מגנטי.',
           'ב. המבטח יופעל תוך 20 שניות - תחום הגנה תרמי.',
@@ -367,219 +535,172 @@
           'ד. המבטח יופעל תוך 30 שניות - תחום הגנה מגנטי.'
         ],
         correct: 1,
-        explanation: 'כופל הזרם הוא 40/20 = 2·In. בגרף דגם B, בערך 2·In נמצאים בתחום התרמי (מתחת ל-3·In) וזמן הניתוק הוא סביב 20 שניות.'
+        explanation: 'כופל הזרם הוא 40A / 20A = 2×In. בערך 2×In נמצאים בתחום ההגנה התרמי (מתחת ל-3×In) וזמן הניתוק בגרף דגם B הוא סביב 20 שניות.'
       },
       {
         id: 4,
         sourceType: 'bank',
-        category: 'מבנה המא"ז',
-        source: '📄 תרגול עצמי — שאלה 4 (עמ\' 4)',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 4',
         image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז (images/mcb_parts.png)',
+        imageCaption: 'images/mcb_parts.png — מבנה פנימי של מא"ז',
         question: 'נתון מא"ז — זהה את החלק המסומן במספר 4:',
         options: [
           'א. תא כיבוי קשת',
-          'ב. מנגנון דו-מתכת (הגנה תרמית)',
+          'ב. מנגנון דו מתכת (הגנה תרמית)',
           'ג. מנגנון תפעול המגע הנע',
-          'ד. ברגים להידוק מוליכי החיבור לחשמל (מהדקים)'
+          'ד. ברגים להידוק מוליכי החיבור לחשמל'
         ],
         correct: 3,
-        explanation: 'חלק 4 הם הברגים/מהדקים להידוק מוליכי ההזנה והיציאה למא"ז.'
+        explanation: 'חלק מספר 4 במבנה המא"ז הם הברגים/מהדקים המשמשים להידוק מוליכי ההזנה והיציאה.'
       },
       {
         id: 5,
         sourceType: 'bank',
-        category: 'מבנה המא"ז',
-        source: '📄 תרגול עצמי — שאלה 5 (עמ\' 5)',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 5',
         image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז (images/mcb_parts.png)',
+        imageCaption: 'images/mcb_parts.png — מבנה פנימי של מא"ז',
         question: 'נתון מא"ז — זהה את החלק המסומן במספר 7:',
         options: [
           'א. תא כיבוי קשת',
-          'ב. מנגנון דו-מתכת (הגנה תרמית)',
-          'ג. מנגנון המבוסס על אלקטרומגנט (להפסקה מיידית בעת זרמי קצר)',
-          'ד. בורג כוונון יצרן'
+          'ב. מנגנון דו מתכת (הגנה תרמית)',
+          'ג. מנגנון המבוסס על אלקטרומגנט (להפסקה מיידית בעת זרמים גדולים)',
+          'ד. בורג כוונון'
         ],
         correct: 2,
-        explanation: 'חלק 7 הוא סליל האלקטרומגנט המפעיל את הניתוק המיידי בזרמי קצר.'
+        explanation: 'חלק מספר 7 הוא סליל האלקטרומגנט המפעיל את הניתוק המיידי בעת זרמי קצר.'
       },
       {
         id: 6,
         sourceType: 'bank',
-        category: 'מבנה המא"ז',
-        source: '📄 תרגול עצמי — שאלה 6 (עמ\' 6)',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 6',
         image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז (images/mcb_parts.png)',
+        imageCaption: 'images/mcb_parts.png — מבנה פנימי של מא"ז',
         question: 'נתון מא"ז — זהה את החלק המסומן במספר 1:',
         options: [
-          'א. מתג הפעלה (משמש להפסקה יזומה, הפעלה מחדש וחיווי מצב המא"ז)',
-          'ב. מגעים ראשיים',
-          'ג. תא כיבוי קשת',
-          'ד. מנגנון דו-מתכת'
+          'א. מתג הפעלה - משמש להפסקה יזומה של הזרם או להפעלה מחדש לאחר ניתוק ומהווה חיווי על מצב המא"ז',
+          'ב. מגעים: הזרם זורם כל עוד נוגעים זה בזה',
+          'ג. מנגנון תפעול המגע הנע',
+          'ד. בורג כוונון לקביעה מדויקת של זרם העבודה'
         ],
         correct: 0,
-        explanation: 'חלק 1 הוא מתג ההפעלה הידני (ידית המא"ז) שגם מהווה חיווי על מצב מופעל/מופסק.'
+        explanation: 'חלק מספר 1 הוא מתג ההפעלה (הידית החיצונית) המשמש למיתוג ידני ולחיווי מצב המא"ז.'
       },
       {
         id: 7,
         sourceType: 'bank',
-        category: 'מבנה המא"ז',
-        source: '📄 תרגול עצמי — שאלה 47 / מאגר 14779 — שאלה 32',
-        question: 'התקן דו-מתכת (במא"ז / ממסר עומס יתר) פועל על פי עקרון:',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 47 | מאגר 14779 — שאלה 32',
+        question: 'התקן דו-מתכת (בימטל) פועל על פי עקרון:',
         options: [
           'א. שינוי עוצמת הזרם כתוצאה משינוי טמפרטורה.',
-          'ב. יצירת הפרש פוטנציאלים בין שתי מתכות בעת עליית טמפרטורה.',
+          'ב. יצירת הפרש פוטנציאלים בין שתי מתכות בעליית טמפרטורה.',
           'ג. שינוי התנגדות של המתכות כתוצאה משינוי טמפרטורה.',
           'ד. התפשטות קווית הגורמת להתארכות שונה של המתכות כתוצאה מעליית הטמפרטורה.'
         ],
         correct: 3,
-        explanation: 'הדו-מתכת מורכבת משתי מתכות בעלות מקדם התפשטות תרמית שונה; בהתחממות היא מתכופפת ומשחררת את מנגנון הניתוק.'
+        explanation: 'רצועת הדו-מתכת עשויה משתי מתכות בעלות מקדם התפשטות תרמית שונה; בהתחממות מזרם יתר היא מתכופפת ומשחררת את מנגנון הניתוק.'
       },
       {
         id: 8,
         sourceType: 'bank',
-        category: 'מאמ"תים (MCCB)',
-        source: '📄 מאגר 14779 — שאלה 51 (עמ\' 17)',
-        question: 'מהי עוצמתו של זרם הבדיקה הגבוה I₂ של מאמ"ת הניתן לכוונון?',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 21',
+        image: 'images/pkzm0.png',
+        imageCaption: 'images/pkzm0.png — מפסק מנוע EATON PKZM0-10',
+        question: 'הרכיב המוצג באיור (EATON PKZM0-10) מתאר:',
         options: [
-          'א. I₂ = 1.75 × In',
-          'ב. I₂ = 1.60 × In',
-          'ג. I₂ = 1.45 × In',
-          'ד. I₂ = 1.30 × In'
+          'א. מא"ז',
+          'ב. ממסר לחוסר פאזה',
+          'ג. ממסר פחת',
+          'ד. PKZM — מפסק מנוע'
         ],
         correct: 3,
-        explanation: 'במאמ"ת הניתן לכוונון (תקן IEC 60947-2), זרם ההפעלה הוודאי I₂ הוא 1.30 × In (לעומת 1.45 × In במא"ז ביתי).'
+        explanation: 'PKZM הוא מפסק מגן למנוע המשלב הגנה תרמית מתכווננת לעומס יתר והגנה מגנטית נגד קצר.'
       },
       {
         id: 9,
         sourceType: 'bank',
-        category: 'אופיינים B / C / D',
-        source: '📄 מאגר 14779 — שאלה 3 (עמ\' 2)',
-        question: 'עומס כולל של 10 קילוואט הופעל בדירת מגורים סטנדרטית (מתח הזנה חד-מופעי 230V, מפסק ראשי C40A). איך יגיב מא"ז ראשי?',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 3',
+        question: 'יש להזמין מפסק מנוע (PKZM0) לצורך מיתוג ידני של מנוע בעל הספק נקוב של 8kW, במקדם הספק 0.72 ובנצילות 85%, במתח הזנה תלת-מופעי 400V. איזה מפסק תבחר?',
         options: [
-          'א. מא"ז ראשי ינתק את הדירה באופן מיידי.',
-          'ב. מא"ז ראשי ינתק את הדירה תוך 5 שניות ולא יותר.',
-          'ג. מא"ז ראשי ינתק את הדירה תוך פחות משעה (זמן תגובה של החלק התרמי).',
-          'ד. מא"ז ראשי לא ינתק את הדירה כלל (זרם שיזרום דרכו קטן מזרם ההפעלה).'
+          'א. PKZM0-12 (כיוונון תרמי 8...12A)',
+          'ב. PKZM0-16 (כיוונון תרמי 10...16A)',
+          'ג. PKZM0-20 (כיוונון תרמי 16...20A)',
+          'ד. PKZM0-25 (כיוונון תרמי 20...25A)'
         ],
-        correct: 3,
-        explanation: 'הזרם הוא I = 10,000 / 230 = 43.48A. זרם אי-ההפעלה של מא"ז הוא I₁ = 1.13 × 40A = 45.2A. מאחר ש-43.48A < 45.2A, המא"ז לא ינתק.'
+        correct: 2,
+        explanation: 'חישוב הזרם הנקוב: I = 8000 / (√3 × 400 × 0.72 × 0.85) ≈ 18.87A. זרם זה נופל בתחום הכיוונון 16...20A, לכן בוחרים PKZM0-20.'
       },
       {
         id: 10,
         sourceType: 'bank',
-        category: 'לולאת תקלה וחוק החשמל',
-        source: '📄 מאגר 14779 — שאלה 2 (עמ\' 2)',
-        question: 'עכבתה של לולאת התקלה שנמדדה במעגל הראשי החד-מופעי של דירת המגורים (C40A, 230V) היא ZL = 0.90Ω. איך התוצאה עונה על דרישות החוק?',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: מאגר 14779 — שאלה 49',
+        question: 'יש להזמין מפסק מנוע (PKZM0) לצורך מיתוג ידני של מנוע בעל הספק נקוב של 10kW, במקדם הספק 0.72 ובנצילות 85%, במתח הזנה תלת-מופעי 400V. איזה מפסק תבחר?',
         options: [
-          'א. התוצאה גבוהה מהערך המרבי, לכן לא ניתן לאשר להפעיל את המתקן.',
-          'ב. התוצאה גבוהה מהערך המזערי, לכן כן ניתן לאשר להפעיל את המתקן.',
-          'ג. התוצאה נמוכה מהערך המרבי, לכן כן ניתן לאשר להפעיל את המתקן.',
-          'ד. התוצאה נמוכה מהערך המזערי, לכן לא ניתן לאשר להפעיל את המתקן.'
+          'א. PKZM0-12 (כיוונון תרמי 8...12A)',
+          'ב. PKZM0-16 (כיוונון תרמי 10...16A)',
+          'ג. PKZM0-20 (כיוונון תרמי 16...20A)',
+          'ד. PKZM0-25 (כיוונון תרמי 20...25A)'
         ],
-        correct: 0,
-        explanation: 'עבור מא"ז C40A הערך המרבי המותר הוא כ-0.87Ω (230 / (6.6×40)). מכיוון שנמדד 0.90Ω > 0.87Ω, התוצאה גבוהה מהמותר ואסור לאשר הפעלה.'
+        correct: 3,
+        explanation: 'חישוב הזרם הנקוב: I = 10000 / (√3 × 400 × 0.72 × 0.85) ≈ 23.59A. זרם זה נופל בתחום הכיוונון 20...25A, לכן בוחרים PKZM0-25.'
       },
       {
         id: 11,
         sourceType: 'bank',
-        category: 'סלקטיביות',
-        source: '📄 מאגר 14779 — שאלה 31 (עמ\' 10)',
-        image: 'images/selectivity.png',
-        imageCaption: 'אופייני סלקטיביות 63A ו-80A (images/selectivity.png)',
-        question: 'נתון איור - אופיינים של שני מבטחים (63A ו-80A). באיור ניתן לראות מקרה של:',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: מאגר 14779 — שאלה 51',
+        question: 'מהי עוצמתו של זרם הבדיקה הגבוה I₂ של מאמ"ת הניתן לכוונון?',
         options: [
-          'א. סלקטיביות מלאה - גם זמן וגם זרם.',
-          'ב. סלקטיביות חלקית - רק סלקטיביות זרם מתקיימת.',
-          'ג. סלקטיביות חלקית - רק סלקטיביות זמן מתקיימת.',
-          'ד. עקרון הסלקטיביות אינו מתקיים כלל לפי האיור הנתון.'
+          'א. I₂ = 1.75×In',
+          'ב. I₂ = 1.60×In',
+          'ג. I₂ = 1.45×In',
+          'ד. I₂ = 1.30×In'
         ],
-        correct: 2,
-        explanation: 'באיור מתקיים הפרש זמנים tv בין המבטחים עד לזרם Ik_max, ומעבר אליו העקומות מתלכדות — זוהי סלקטיביות חלקית (זמן).'
+        correct: 3,
+        explanation: 'במאמ"ת הניתן לכוונון (תקן IEC 60947-2), זרם הבדיקה הגבוה I₂ הוא 1.30×In (לעומת 1.45×In במא"ז ביתי).'
       },
       {
         id: 12,
         sourceType: 'bank',
-        category: 'סלקטיביות',
-        source: '📄 מאגר 14779 — שאלה 34 (עמ\' 10)',
-        question: 'עקרון סלקטיביות או "מדרג הגנות" הוא:',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: מאגר 14779 — שאלה 3',
+        question: 'עומס כולל של 10kW הופעל בדירת מגורים סטנדרטית (מתח הזנה חד-מופעי 230V, מפסק ראשי C40A). איך יגיב המא"ז הראשי?',
         options: [
-          'א. עקרון לפיו מופעלת ההגנה הרחוקה ביותר ממקום התקלה.',
-          'ב. עקרון לפיו מופעלת ההגנה הקרובה ביותר למקום התקלה ורק ההגנה הזו.',
-          'ג. עקרון לפיו מופעלות כל ההגנות – מהראשית עד ההגנה של מקום התקלה עצמו.',
-          'ד. עקרון לפיו מופעל ממסר פחת במקרה של זרם זליגה.'
+          'א. ינתק את הדירה באופן מיידי.',
+          'ב. ינתק תוך 5 שניות ולא יותר.',
+          'ג. ינתק תוך פחות משעה.',
+          'ד. לא ינתק את הדירה כלל - הזרם הזורם דרכו קטן מזרם ההפעלה.'
         ],
-        correct: 1,
-        explanation: 'בסלקטיביות תקינה, רק המבטח הקרוב ביותר לתקלה מנתק את המעגל הפגוע, בעוד שאר המתקן ממשיך לעבוד.'
+        correct: 3,
+        explanation: 'זרם העומס הוא I = 10000 / 230 = 43.48A. זרם אי-ההפעלה של מא"ז C40A הוא I₁ = 1.13 × 40A = 45.2A. מאחר ש-43.48A < 45.2A, המא"ז לא ינתק.'
       },
       {
         id: 13,
         sourceType: 'bank',
-        category: 'מפסקי מנוע ומאמ"תים',
-        source: '📄 תרגול עצמי — שאלה 21 (עמ\' 11)',
-        image: 'images/pkzm0.png',
-        imageCaption: 'מפסק מנוע EATON PKZM0-10 (images/pkzm0.png)',
-        question: 'הרכיב המוצג בתמונה (EATON PKZM0-10) מתאר:',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מאגר 14779 — שאלה 2',
+        question: 'עכבת לולאת התקלה שנמדדה במעגל הראשי החד-מופעי של דירת מגורים (230V, C40A) היא ZL = 0.90Ω. איך התוצאה עונה על דרישות החוק?',
         options: [
-          'א. מא"ז רגיל',
-          'ב. ממסר לחוסר פאזה',
-          'ג. ממסר פחת',
-          'ד. מפסק מנוע (PKZM)'
+          'א. התוצאה גבוהה מהערך המרבי, לכן לא ניתן לאשר להפעיל את המתקן.',
+          'ב. התוצאה גבוהה מהערך המזערי, לכן כן ניתן לאשר.',
+          'ג. התוצאה נמוכה מהערך המרבי, לכן כן ניתן לאשר.',
+          'ד. התוצאה נמוכה מהערך המזערי, לכן לא ניתן לאשר.'
         ],
-        correct: 3,
-        explanation: 'PKZM הוא מפסק מגן למנוע (Motor Protective Circuit Breaker) המשלב הגנה תרמית מתכווננת והגנה מגנטית נגד קצר.'
+        correct: 0,
+        explanation: 'הערך המרבי המותר למא"ז C40A הוא ZL,max = 230 / (6.6 × 40) = 0.87Ω. מאחר ש-0.90Ω > 0.87Ω, התוצאה גבוהה מהמותר ואסור לאשר הפעלה.'
       },
       {
         id: 14,
         sourceType: 'bank',
-        category: 'מפסקי מנוע ומאמ"תים',
-        source: '📄 תרגול עצמי — שאלה 3 (עמ\' 3)',
-        question: 'יש להזמין מפסק מנוע (PKZM0) למיתוג ידני של מנוע בעל הספק נקוב 8kW, מקדם הספק 0.72, נצילות 85%, מתח הזנה תלת-מופעי 400V. איזה מפסק תבחר?',
-        options: [
-          'א. PKZM0-12 (כיוונון תרמי 8...12A)',
-          'ב. PKZM0-16 (כיוונון תרמי 10...16A)',
-          'ג. PKZM0-20 (כיוונון תרמי 16...20A)',
-          'ד. PKZM0-25 (כיוונון תרמי 20...25A)'
-        ],
-        correct: 2,
-        explanation: 'I = 8000 / (√3 × 400 × 0.72 × 0.85) ≈ 18.87A. הזרם נופל בתחום הכיוונון 16...20A, לכן בוחרים PKZM0-20.'
-      },
-      {
-        id: 15,
-        sourceType: 'bank',
-        category: 'מפסקי מנוע ומאמ"תים',
-        source: '📄 מאגר 14779 — שאלה 49 (עמ\' 16)',
-        question: 'יש להזמין מפסק מנוע (PKZM0) למיתוג ידני של מנוע בעל הספק נקוב 10kW, מקדם הספק 0.72, נצילות 85%, מתח הזנה תלת-מופעי 400V. איזה מפסק תבחר?',
-        options: [
-          'א. PKZM0-12 (כיוונון תרמי 8...12A)',
-          'ב. PKZM0-16 (כיוונון תרמי 10...16A)',
-          'ג. PKZM0-20 (כיוונון תרמי 16...20A)',
-          'ד. PKZM0-25 (כיוונון תרמי 20...25A)'
-        ],
-        correct: 3,
-        explanation: 'I = 10000 / (√3 × 400 × 0.72 × 0.85) ≈ 23.58A. הזרם נמצא בתחום 20...25A, לכן בוחרים PKZM0-25.'
-      },
-      {
-        id: 16,
-        sourceType: 'bank',
-        category: 'מאמ"תים (MCCB)',
-        source: '📄 תרגול עצמי — שאלה 36 (עמ\' 16)',
-        question: 'נמדדה עכבת לולאת תקלה של 0.3Ω במתקן המוגן ע"י מאמ"ת של 125A. לאיזה ערך נכייל את המנגנון של זרם הקצר (ההגנה המגנטית)?',
-        options: [
-          'א. נכייל ל-766.66 אמפר',
-          'ב. נכייל ל-750 אמפר',
-          'ג. נכייל ל-1250 אמפר',
-          'ד. נכייל ל-500 אמפר'
-        ],
-        correct: 1,
-        explanation: 'זרם הקצר הצפוי הוא Ik = 230 / 0.3 = 766.66A. כדי להבטיח ניתוק מגנטי ודאי, מכיילים את המנגנון למדרגה התקנית הקרובה מתחת לזרם הקצר: 6×125A = 750A.'
-      },
-      {
-        id: 17,
-        sourceType: 'bank',
-        category: 'לולאת תקלה וחוק החשמל',
-        source: '📄 תרגול עצמי — שאלה 33 (עמ\' 15)',
-        question: 'עכבת לולאת התקלה המותרת במעגל המוגן על ידי מא"ז 3X16A מסוג C היא:',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 33',
+        question: 'עכבת לולאת התקלה המותרת במעגל המוגן על ידי מא"ז 3×16A מסוג C היא:',
         options: [
           'א. 3.19 אום',
           'ב. לכל היותר 3.19 אום',
@@ -587,16 +708,31 @@
           'ד. לכל היותר 1.437 אום'
         ],
         correct: 3,
-        explanation: 'לניתוק מגנטי מיידי במא"ז C (עד 10·In = 160A), העכבה המרבית היא ZL = 230 / 160 = 1.4375Ω (לכל היותר 1.437Ω).'
+        explanation: 'לניתוק מגנטי ודאי במא"ז C (עד 10×In = 160A), העכבה המרבית המותרת היא 230 / (10 × 16) = 1.4375Ω (לכל היותר 1.437 אום).'
       },
       {
-        id: 18,
+        id: 15,
         sourceType: 'bank',
-        category: 'לולאת תקלה וחוק החשמל',
-        source: '📄 תרגול עצמי — שאלה 45 / מאגר 14779 — שאלה 44 (עמ\' 15)',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 36',
+        question: 'נמדדה עכבת לולאת תקלה של 0.3Ω במתקן המוגן ע"י מאמ"ת של 125A. כיצד נכייל את מנגנון ההגנה בפני זרם קצר?',
+        options: [
+          'א. נכייל ל-766.66A',
+          'ב. נכייל ל-750A',
+          'ג. נכייל ל-1250A',
+          'ד. נכייל ל-500A'
+        ],
+        correct: 3,
+        explanation: 'זרם הקצר הצפוי הוא Ik = 230 / 0.3 = 766.67A. בהתחשב בטולרנס המגנטי (±20%), נדרש Im ≤ 766.67 / 1.2 = 638.9A, ולכן המדרגה המתאימה היא 4×In = 500A.'
+      },
+      {
+        id: 16,
+        sourceType: 'bank',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 45 | מאגר 14779 — שאלה 44',
         image: 'images/panel_plastic.png',
-        imageCaption: 'לוח דירתי מפלסטיק (images/panel_plastic.png)',
-        question: 'מהו הערך המרבי של לולאת התקלה המותר בדירה לפי נתוני הלוח הפלסטי שבאיור (ראשי 1xC40, מעגל גדול ביותר C20)?',
+        imageCaption: 'images/panel_plastic.png — לוח דירתי מפלסטיק',
+        question: 'מהו הערך המרבי של לולאת התקלה המותר בדירה לפי נתוני הלוח הפלסטי שבאיור (ראשי 1×C40, פחת 40A, מעגלים עד C20)?',
         options: [
           'א. 0.55Ω',
           'ב. 0.87Ω',
@@ -604,29 +740,76 @@
           'ד. 3.48Ω'
         ],
         correct: 2,
-        explanation: 'מכיוון שהלוח פלסטי (בידוד כפול), קצר לגוף מתרחש רק אחרי המעגלים הסופיים. המעגל הגדול ביותר הוא C20, ולכן ZL_max = 230 / (6.6 × 20) ≈ 1.74Ω.'
+        explanation: 'מכיוון שהלוח עשוי פלסטיק (בידוד כפול / סוג II), קצר לגוף מתכתי יתרחש רק במעגלים הסופיים. המבטח הגדול ביותר הוא C20, ולכן ZL,max = 230 / (6.6 × 20) = 1.74Ω.'
+      },
+      {
+        id: 17,
+        sourceType: 'bank',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מאגר 14779 — שאלה 31',
+        image: 'images/selectivity.png',
+        imageCaption: 'images/selectivity.png — אופייני סלקטיביות 63A ו-80A',
+        question: 'נתון איור - אופיינים של שני מבטחים (63A ו-80A). באיור ניתן לראות מקרה של:',
+        options: [
+          'א. סלקטיביות מלאה - גם זמן, גם זרם.',
+          'ב. סלקטיביות חלקית - רק סלקטיביות זרם מתקיימת.',
+          'ג. סלקטיביות חלקית - רק סלקטיביות זמן מתקיימת.',
+          'ד. עקרון הסלקטיביות אינו מתקיים כלל.'
+        ],
+        correct: 2,
+        explanation: 'העקומות מציגות השהיית זמן tv בין המבטח של 63A לבין המבטח של 80A עד לזרם Ik,max, ומעבר אליו העקומות מתלכדות — זוהי סלקטיביות חלקית (זמן).'
+      },
+      {
+        id: 18,
+        sourceType: 'bank',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מאגר 14779 — שאלה 34',
+        question: 'עקרון סלקטיביות או "מדרג הגנות" הוא:',
+        options: [
+          'א. עקרון לפיו מופעלת ההגנה הרחוקה ביותר ממקום התקלה.',
+          'ב. עקרון לפיו מופעלת ההגנה הקרובה ביותר למקום התקלה ורק ההגנה הזו.',
+          'ג. עקרון לפיו מופעלות כל ההגנות מהראשית עד מקום התקלה.',
+          'ד. עקרון לפיו מופעל ממסר פחת במקרה של זרם זליגה.'
+        ],
+        correct: 1,
+        explanation: 'במדרג הגנות תקין, רק המבטח הקרוב ביותר לתקלה מנתק את המעגל הפגוע ושאר המתקן ממשיך לעבוד ברציפות.'
       },
       {
         id: 19,
         sourceType: 'bank',
-        category: 'לולאת תקלה וחוק החשמל',
-        source: '📄 תרגול עצמי — שאלה 22 / מאגר 14779 — שאלה 130 (עמ\' 40)',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מבחן תרגול עצמי — שאלה 22 | מאגר 14779 — שאלה 130',
         question: 'האם יש הגבלת זמן תגובה של מבטח במקרה של קצר בין מופע לגוף מאורק?',
         options: [
           'א. מבטח חייב לנתק את מעגל התקלה תוך 5 שניות.',
-          'ב. מבטח חייב לנתק את מעגל התקלה תוך 40 מילי-שניות (2 מחזורי זרם).',
-          'ג. מבטח חייב לנתק את מעגל התקלה מיידית (אין הגבלה מספרית).',
+          'ב. מבטח חייב לנתק תוך 40 מילי-שניות.',
+          'ג. מבטח חייב לנתק מיידית ללא הגבלה מספרית.',
           'ד. מבטח אינו מיועד להגיב לתקלה מסוג זה.'
         ],
         correct: 0,
-        explanation: 'לפי תקנות החשמל, במעגל המוגן בפני חשמול ע"י מבטח בלבד (TT / TN), המבטח חייב לנתק קצר לגוף מאורק תוך 5 שניות לכל היותר.'
+        explanation: 'על פי תקנות החשמל, במעגל המוגן בפני חשמול באמצעות מבטח, המבטח חייב לנתק קצר בין מופע לגוף מאורק תוך 5 שניות לכל היותר.'
       },
       {
         id: 20,
         sourceType: 'bank',
-        category: 'בחירת מבטח וחוק החשמל',
-        source: '📄 מאגר 14779 — שאלה 45 (עמ\' 15)',
-        question: 'מהו קו ההזנה שתתקין (חתך מוליך ומבטח) בלוח דירתי עבור מזגן 1.5 כ"ס הניזון ממתח חד-מופעי 230V במקדם הספק 0.92?',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מאגר 14779 — שאלות 9 ו-28',
+        question: 'מעגל במתקן ביתי מוגן באמצעות מבטח 16A. האם מותר להסתעף ממוליך בחתך 2.5 ממ"ר למוליך בחתך 1.5 ממ"ר ללא התקנת מבטח נוסף של 10A?',
+        options: [
+          'א. מותר ללא הגבלה כי 16A מגן על כל מוליך עד 2.5 ממ"ר.',
+          'ב. מותר רק אם מוליך ה-1.5 ממ"ר מזין מעגל תאורה בלבד בעומס כולל הקטן מ-10A.',
+          'ג. אסור לחלוטין בכל מקרה.',
+          'ד. אסור גם עם התקנת מבטח מתאים.'
+        ],
+        correct: 1,
+        explanation: 'בתקנות החשמל (מעגלים סופיים) קיים חריג המאפשר הסתעפות מ-2.5 ממ"ר ל-1.5 ממ"ר במתקן ביתי עבור מעגל תאורה בלבד כאשר העומס הכולל אינו עולה על 10A.'
+      },
+      {
+        id: 21,
+        sourceType: 'bank',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: מאגר 14779 — שאלה 45',
+        question: 'מהו קו ההזנה שתתקין (חתך מוליך ומבטח) בלוח דירתי עבור מזגן 1.5 כ"ס, הניזון ממתח חד-מופעי 230V במקדם הספק 0.92?',
         options: [
           'א. A = 1.5mm², In = B10A',
           'ב. A = 1.5mm², In = B16A',
@@ -634,63 +817,48 @@
           'ד. A = 2.5mm², In = C16A'
         ],
         correct: 2,
-        explanation: 'זרם העבודה הוא I = (1.5×736)/(230×0.92) ≈ 5.22A. למזגן (עומס מנועי עם זרם התנעה) מתאימים מא"ז אופיין C10A ומוליך 1.5 ממ"ר.'
-      },
-      {
-        id: 21,
-        sourceType: 'bank',
-        category: 'בחירת מבטח וחוק החשמל',
-        source: '📄 מאגר 14779 — שאלה 28 (עמ\' 9)',
-        question: 'המעגל במתקן הביתי מוגן באמצעות מבטח בעל זרם נקוב של 16A. האם מותר להסתעף ממוליך בחתך 2.5 ממ"ר על ידי מוליך בחתך 1.5 ממ"ר מבלי להתקין מבטח נוסף של 10A?',
-        options: [
-          'א. אין שום בעיה, כי מבטח 16A מגן על כל המוליכים עד 2.5 ממ"ר.',
-          'ב. מותר רק אם מוליך 1.5 ממ"ר מזין תאורה בלבד בעומס מתחת ל-10A.',
-          'ג. אסור לרדת בחתך המוליך ללא התקנה של מבטח מתאים בכל מקרה.',
-          'ד. הסתעפות של 2 מוליכים בעלי חתך שונה אסורה אפילו עם התקנת מבטחים.'
-        ],
-        correct: 2,
-        explanation: 'לפי תקנות החשמל, כל ירידה בחתך המוליך מחייבת התקנת מבטח מתאים (10A עבור 1.5 ממ"ר) כדי להגן על המוליך הדק מפני עומס יתר.'
+        explanation: 'זרם העבודה הוא I = (1.5 × 736) / (230 × 0.92) ≈ 5.22A. מכיוון שלמזגן יש מדחס (עומס השראתי עם זרם התנעה), בוחרים מא"ז אופיין C10A ומוליך 1.5 ממ"ר.'
       },
       {
         id: 22,
         sourceType: 'bank',
-        category: 'בחירת מבטח וחוק החשמל',
-        source: '📄 מאגר 14779 — שאלה 63 (עמ\' 20)',
-        question: 'מעל איזה הספק יש להתקין למנוע מבטח הגנה בפני עומס יתר, המיועד לו בלבד?',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מאגר 14779 — שאלה 24',
+        question: 'לפניך מכשיר ביתי בעל נתונים נקובים Pn = 2kW, Un = 230V. מהו החיבור הנכון להזנת המכשיר?',
         options: [
-          'א. 1 HP',
-          'ב. 0.5 HP',
-          'ג. 1 kW',
-          'ד. 1.5 kW'
+          'א. יחד עם מעגל תאורה, 3×1.5mm², מא"ז 10A',
+          'ב. מעגל נפרד, 3×1.5mm², מא"ז 10A',
+          'ג. יחד עם מעגל תאורה, 3×2.5mm², מא"ז 16A',
+          'ד. מעגל נפרד, 3×2.5mm², מא"ז 16A'
         ],
-        correct: 1,
-        explanation: 'לפי תקנות החשמל, כל מנוע שהספקו עולה על 0.5 כ"ס (0.5 HP) חייב במבטח ייעודי להגנה מפני עומס יתר.'
+        correct: 3,
+        explanation: 'לפי תקנות החשמל, מכשיר בעל הספק של 2kW ומעלה (כמו תנור, מכונת כביסה או דוד) חייב להיות מוזן ממעגל סופי נפרד בחתך 2.5 ממ"ר המוגן במא"ז 16A.'
       },
       {
         id: 23,
         sourceType: 'bank',
-        category: 'בחירת מבטח וחוק החשמל',
-        source: '📄 מאגר 14779 — שאלה 80 (עמ\' 26)',
-        question: 'באילו תנאים מותר להזין באמצעות מעגל סופי אחד מספר מנועים ללא מבטח מיוחד לכל מנוע בנפרד?',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: מאגר 14779 — שאלה 63',
+        question: 'מעל איזה הספק יש להתקין למנוע מבטח הגנה בפני עומס יתר המיועד לו בלבד?',
         options: [
-          'א. הספק כל מנוע לא יעלה על 0.5kW והזרם הנומינלי של המבטח לא יעלה על 10A.',
-          'ב. הספק כל מנוע לא יעלה על 1kW והזרם הנומינלי של המבטח לא יעלה על 10A.',
-          'ג. הספק כל מנוע לא יעלה על 0.5kW והזרם הנומינלי של המבטח לא יעלה על 16A.',
-          'ד. הספק כל מנוע לא יעלה על 1kW והזרם הנומינלי של המבטח לא יעלה על 16A.'
+          'א. 0.5HP',
+          'ב. 0.5kW',
+          'ג. 1kW',
+          'ד. 1.5kW'
         ],
-        correct: 2,
-        explanation: 'לפי תקנות החשמל, ניתן להזין מספר מנועים קטנים (עד 0.5kW / 0.5 כ"ס כל אחד) במעגל סופי אחד המוגן במבטח עד 16A.'
+        correct: 1,
+        explanation: 'לפי תקנות החשמל, כל מנוע שהספקו עולה על 0.5kW חייב במבטח ייעודי להגנה מפני עומס יתר.'
       },
 
-      // ==================== ENRICHMENT QUESTIONS (24–35) ====================
+      // ==================== 12 HIGH-QUALITY ENRICHMENT QUESTIONS ====================
       {
         id: 24,
-        sourceType: 'extra',
-        category: 'אופיינים B / C / D',
-        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        sourceType: 'enrichment',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: שאלת העשרה — תקן IEC 60898',
         image: 'images/curve_bcd.png',
-        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
-        question: 'מהו טווח ההפעלה של המנגנון המגנטי (ניתוק מיידי) במא"ז בעל אופיין B?',
+        imageCaption: 'images/curve_bcd.png — אופייני מא"ז B, C, D',
+        question: 'מהו תחום הניתוק המגנטי (המיידי) של מא"ז בעל אופיין B לפי תקן IEC 60898?',
         options: [
           'א. 1.13 עד 1.45 פעמים הזרם הנקוב (In)',
           'ב. 3 עד 5 פעמים הזרם הנקוב (In)',
@@ -698,221 +866,222 @@
           'ד. 10 עד 20 פעמים הזרם הנקוב (In)'
         ],
         correct: 1,
-        explanation: 'במא"ז אופיין B המנגנון המגנטי מנתק מיידית בטווח 3–5×In, ולכן הוא מתאים לעומסים התנגדותיים, תאורה ומוליכים ארוכים.'
+        explanation: 'במא"ז אופיין B הניתוק המגנטי המיידי מתרחש בטווח 3–5×In, ולכן הוא מתאים לעומסים התנגדותיים, מעגלי תאורה ומוליכים ארוכים.'
       },
       {
         id: 25,
-        sourceType: 'extra',
-        category: 'אופיינים B / C / D',
-        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        sourceType: 'enrichment',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: שאלת העשרה — תקן IEC 60898',
         image: 'images/curve_bcd.png',
-        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
-        question: 'מהו טווח ההפעלה של המנגנון המגנטי (ניתוק מיידי) במא"ז בעל אופיין C?',
+        imageCaption: 'images/curve_bcd.png — אופייני מא"ז B, C, D',
+        question: 'מהו תחום הניתוק המגנטי של מא"ז בעל אופיין C, ולאילו עומסים הוא מתאים?',
         options: [
-          'א. 2 עד 3 פעמים הזרם הנקוב (In)',
-          'ב. 3 עד 5 פעמים הזרם הנקוב (In)',
-          'ג. 5 עד 10 פעמים הזרם הנקוב (In)',
-          'ד. 10 עד 20 פעמים הזרם הנקוב (In)'
+          'א. 3–5×In; עומסים התנגדותיים בלבד.',
+          'ב. 5–10×In; עומסים השראתיים קלים, שקעים ותאורה.',
+          'ג. 10–20×In; שנאים ורתכות בלבד.',
+          'ד. 1.13–1.45×In; הגנה בפני זרם זליגה.'
         ],
-        correct: 2,
-        explanation: 'במא"ז אופיין C (הנפוץ ביותר בדירות ומתקנים מסחריים), תחום הניתוק המגנטי הוא 5–10×In — מאפשר זרמי התנעה בינוניים של מזגנים ומנועים קטנים.'
+        correct: 1,
+        explanation: 'מא"ז אופיין C (הנפוץ ביותר בדירות ומתקנים מסחריים) מנתק מגנטית ב-5–10×In ומתאים לשקעים, תאורה ועומסים השראתיים קלים כמו מזגנים.'
       },
       {
         id: 26,
-        sourceType: 'extra',
-        category: 'אופיינים B / C / D',
-        source: '💡 שאלת העשרה — תקן IEC 60898-1',
+        sourceType: 'enrichment',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: שאלת העשרה — תקן IEC 60898',
         image: 'images/curve_bcd.png',
-        imageCaption: 'אופייני מא"ז B, C, D (images/curve_bcd.png)',
-        question: 'מהו טווח ההפעלה המגנטי של מא"ז אופיין D ולאילו צרכנים הוא מיועד?',
+        imageCaption: 'images/curve_bcd.png — אופייני מא"ז B, C, D',
+        question: 'מהו תחום הניתוק המגנטי של מא"ז בעל אופיין D, ולאילו עומסים הוא משמש?',
         options: [
-          'א. 10–20×In; מיועד לצרכנים בעלי זרמי התנעה גבוהים במיוחד כגון שנאים, מנועים כבדים ורתכות.',
-          'ב. 3–5×In; מיועד למעגלי תאורה ושקעים ביתיים.',
-          'ג. 5–10×In; מיועד לדודי שמש ותנורי חימום.',
-          'ד. 1.13–1.45×In; מיועד להגנה מפני זרם זליגה.'
+          'א. 10–20×In; מנועים כבדים, שנאים ורתכות בעלי זרמי התנעה גבוהים.',
+          'ב. 3–5×In; מעגלי תאורה ושקעים ביתיים.',
+          'ג. 5–10×In; דודי שמש ותנורי חימום.',
+          'ד. 20–50×In; קווי מתח גבוה בלבד.'
         ],
         correct: 0,
-        explanation: 'מא"ז אופיין D מנתק מגנטית ב-10–20×In ולכן אינו קופץ בזמן זרם התנעה (Inrush) גבוה של שנאים, רתכות ומנועים תעשייתיים כבדים.'
+        explanation: 'אופיין D מנתק מגנטית ב-10–20×In כדי לא לקפוץ בזמן זרם ההתנעה (Inrush) הגבוה של שנאים, רתכות ומנועים תעשייתיים כבדים.'
       },
       {
         id: 27,
-        sourceType: 'extra',
-        category: 'אופיינים B / C / D',
-        source: '💡 שאלת העשרה — תקן IEC 60898-1',
-        question: 'מהם זרם אי-ההפעלה (I₁) וזרם ההפעלה (I₂) התקניים של מא"ז ביתי (תקן IEC 60898)?',
+        sourceType: 'enrichment',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: שאלת העשרה — תקן IEC 60898',
+        question: 'מהם זרמי הבדיקה I₁ (אי-ניתוק) ו-I₂ (ניתוק ודאי תוך שעה) של מא"ז תקני לפי IEC 60898?',
         options: [
           'א. I₁ = 1.05×In, I₂ = 1.30×In',
-          'ב. I₁ = 1.13×In (לא ינתק תוך שעה), I₂ = 1.45×In (חייב לנתק תוך שעה)',
-          'ג. I₁ = 3×In, I₂ = 5×In',
-          'ד. I₁ = 1.25×In, I₂ = 2.00×In'
+          'ב. I₁ = 1.13×In, I₂ = 1.45×In',
+          'ג. I₁ = 1.25×In, I₂ = 1.60×In',
+          'ד. I₁ = 3×In, I₂ = 5×In'
         ],
         correct: 1,
-        explanation: 'במא"ז ביתי בטמפרטורת כיול 30°C: בזרם 1.13×In המא"ז לא ינתק לפחות שעה, ובזרם 1.45×In המא"ז חייב לנתק תוך שעה לכל היותר.'
+        explanation: 'במא"ז ביתי (30°C): בזרם I₁ = 1.13×In המא"ז לא ינתק לפחות שעה, ובזרם I₂ = 1.45×In המא"ז חייב לנתק תוך שעה לכל היותר.'
       },
       {
         id: 28,
-        sourceType: 'extra',
-        category: 'מבנה המא"ז',
-        source: '💡 שאלת העשרה — מבנה המא"ז',
-        image: 'images/mcb_parts.png',
-        imageCaption: 'מבנה פנימי של מא"ז — חלק 8 (images/mcb_parts.png)',
-        question: 'מה תפקידו של תא כיבוי הקשת (חלק מספר 8) בתוך המא"ז?',
+        sourceType: 'enrichment',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'מהו ההבדל העיקרי בין מא"ז (MCB) לבין מאמ"ת (MCCB)?',
         options: [
-          'א. להגדיל את זרם הקצר כדי שהמא"ז יקפוץ מהר יותר.',
-          'ב. לפצל, לקרר ולכבות את הקשת החשמלית הנוצרת בעת פתיחת המגעים בזרם קצר.',
-          'ג. לחמם את רצועת הדו-מתכת בזמן עומס יתר.',
-          'ד. לשמש כבורג כוונון לזרם הנקוב של המא"ז.'
-        ],
-        correct: 1,
-        explanation: 'בעת ניתוק קצר נוצרת קשת חשמלית לוהטת בין המגעים. תא כיבוי הקשת (Arc Chute) מושך את הקשת לתוך לוחיות מתכת, מפצל ומקרר אותה עד לכיבוי מהיר ובטוח.'
-      },
-      {
-        id: 29,
-        sourceType: 'extra',
-        category: 'מאמ"תים (MCCB)',
-        source: '💡 שאלת העשרה — מא"ז מול מאמ"ת',
-        question: 'מהם ההבדלים העיקריים בין מא"ז (MCB) לבין מאמ"ת (MCCB)?',
-        options: [
-          'א. מאמ"ת מיועד לזרמים נקובים גבוהים יותר (עד ~1600A+), בעל כושר ניתוק גבוה יותר וניתן לכוונון הגנה תרמית (Ir) ומגנטית (Im/Ii).',
+          'א. במאמ"ת ניתן לכוונן את ההגנות (Ir/Im), הוא מיועד לזרמים גבוהים יותר ולכושר ניתוק גבוה יותר.',
           'ב. מא"ז מיועד לתעשייה כבדה ומאמ"ת לדירות מגורים בלבד.',
           'ג. למאמ"ת אין הגנה תרמית אלא רק הגנה מגנטית.',
           'ד. מאמ"ת מגן מפני התחשמלות בזרם 30mA ומא"ז לא.'
         ],
         correct: 0,
-        explanation: 'מאמ"ת (Molded Case Circuit Breaker, תקן IEC 60947-2) נבנה לזרמים גבוהים, כושר ניתוק של עשרות kA, ומאפשר כוונון מדויק של ההגנה התרמית והמגנטית.'
+        explanation: 'מאמ"ת (Molded Case Circuit Breaker, תקן IEC 60947-2) מיועד לזרמים גבוהים, בעל כושר ניתוק גבוה (עשרות kA) ומאפשר כיוונון מדויק של ההגנה התרמית והמגנטית.'
       },
       {
-        id: 30,
-        sourceType: 'extra',
-        category: 'מבנה המא"ז',
-        source: '💡 שאלת העשרה — סימונים על מא"ז',
-        question: 'מה משמעות המספר [6000] המופיע בתוך מלבן על חזית של מא"ז?',
+        id: 29,
+        sourceType: 'enrichment',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'מה משמעות הסימון [6000] (או 6kA) בתוך מלבן על חזית מא"ז?',
         options: [
-          'א. מספר הפעולות המכניות המרבי של ידית המא"ז.',
-          'ב. כושר הניתוק הנומינלי (Icn) של המא"ז בזרם קצר — 6,000 אמפר (6kA).',
-          'ג. מתח הבידוד המרבי של המא"ז בוולטים.',
+          'א. מספר הפעולות המכניות המרבי של הידית.',
+          'ב. כושר הניתוק המרבי (Icn) — זרם הקצר המרבי שהמא"ז מסוגל לנתק בבטחה בלי להינזק.',
+          'ג. מתח הבידוד המרבי בוולטים.',
           'ד. ההספק המרבי בוואטים שמותר לחבר למא"ז.'
         ],
         correct: 1,
-        explanation: 'המספר במלבן מציין את כושר הניתוק הנומינלי Icn באמפרים (6000 = 6kA) — זרם הקצר המרבי שהמא"ז מסוגל לנתק בבטחה בלי להתפוצץ או להינזק.'
+        explanation: 'המספר בתוך המלבן מציין את כושר הניתוק הנומינלי Icn באמפרים (6000 = 6kA) — זרם הקצר המרבי שהמא"ז יכול לנתק בבטחה.'
+      },
+      {
+        id: 30,
+        sourceType: 'enrichment',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        image: 'images/mcb_parts.png',
+        imageCaption: 'images/mcb_parts.png — מבנה פנימי של מא"ז (חלק 8)',
+        question: 'מהו תפקידו של "תא כיבוי הקשת" (Arc Chute) בתוך המא"ז?',
+        options: [
+          'א. להגדיל את זרם הקצר כדי לזרז את הניתוק.',
+          'ב. פיצול, קירור והארכת הקשת החשמלית הנוצרת בעת פתיחת המגעים תחת עומס או קצר כדי לכבותה במהירות.',
+          'ג. חימום רצועת הדו-מתכת בזמן עומס יתר.',
+          'ד. כיוונון מדויק של הזרם הנקוב במפעל.'
+        ],
+        correct: 1,
+        explanation: 'בעת ניתוק קצר נוצרת קשת חשמלית לוהטת. תא כיבוי הקשת מושך אותה לתוך לוחיות מתכת, מפצל ומקרר אותה עד לכיבוי מהיר ובטוח.'
       },
       {
         id: 31,
-        sourceType: 'extra',
-        category: 'מאמ"תים (MCCB)',
-        source: '💡 שאלת העשרה — כוונון מאמ"ת',
-        question: 'במאמ"ת (MCCB) הניתן לכוונון, מה מייצגים הכפתורים Ir ו-Im (או Ii)?',
+        sourceType: 'enrichment',
+        topic: 'מאמ"תים וכיוונון',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'במאמ"ת (MCCB), מה מייצגים הפרמטרים Ir ו-Im (או Ii)?',
         options: [
-          'א. Ir — כוונון ההגנה התרמית (זרם עומס יתר ממושך); Im/Ii — כוונון ההגנה המגנטית (ניתוק מיידי בקצר).',
-          'ב. Ir — זרם הזליגה לאדמה; Im — זרם ההתנעה של המנוע.',
-          'ג. Ir — כושר הניתוק המרבי; Im — כושר הניתוק בשירות.',
-          'ד. Ir — עכבת לולאת התקלה; Im — מתח הרשת.'
+          'א. Ir — כיוונון ההגנה התרמית לעומס יתר; Im/Ii — כיוונון ההגנה המגנטית המיידית לזרם קצר.',
+          'ב. Ir — זרם זליגה לאדמה; Im — זרם התנעה של מנוע.',
+          'ג. Ir — כושר ניתוק מרבי; Im — כושר ניתוק בשירות.',
+          'ד. Ir — עכבת לולאת תקלה; Im — מתח רשת.'
         ],
         correct: 0,
-        explanation: 'Ir (Long-time thermal) מכוון את זרם העבודה התרמי (לרוב 0.7–1.0×In), ו-Im/Ii (Instantaneous magnetic) מכוון את סף הניתוק המיידי בזרם קצר.'
+        explanation: 'Ir מכוון את סף ההגנה התרמית לעומס יתר ממושך, ו-Im/Ii מכוון את סף ההגנה המגנטית המיידית בעת זרם קצר.'
       },
       {
         id: 32,
-        sourceType: 'extra',
-        category: 'אופיינים B / C / D',
-        source: '💡 שאלת העשרה — השפעת טמפרטורה',
-        question: 'כיצד משפיעה טמפרטורת סביבה גבוהה מ-30°C (למשל בתוך לוח חשמל סגור וחם) על פעולת המא"ז?',
+        sourceType: 'enrichment',
+        topic: 'אופיינים B/C/D',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'כיצד תשפיע עלייה בטמפרטורת הסביבה בלוח החשמל (מעל 30°C) על פעולת ההגנה התרמית של מא"ז?',
         options: [
           'א. אין לה כל השפעה על המא"ז.',
-          'ב. רצועת הדו-מתכת מתחממת מהר יותר, ולכן המא"ז ינתק מוקדם יותר בזרם נמוך מהזרם הנקוב (נדרש מקדם הפחתה / Derating).',
+          'ב. הדו-מתכת תתחמם מהר יותר והמא"ז ינתק בזרם נמוך יותר / זמן קצר יותר.',
           'ג. המא"ז יוכל לשאת זרם גבוה יותר לפני שינתק.',
-          'ד. רק ההגנה המגנטית תושפע ותנתק מוקדם יותר.'
+          'ד. רק ההגנה המגנטית תושפע.'
         ],
         correct: 1,
-        explanation: 'מא"זים מכוילים לרוב ל-30°C. בטמפרטורת סביבה גבוהה יותר, הדו-מתכת כבר חמה יותר מראש ולכן תתכופף ותנתק בזרם נמוך מ-In.'
+        explanation: 'מא"זים מכוילים ל-30°C. בטמפרטורת סביבה גבוהה יותר, רצועת הדו-מתכת חמה יותר מראש ולכן תתכופף ותנתק בזרם נמוך מהזרם הנקוב.'
       },
       {
         id: 33,
-        sourceType: 'extra',
-        category: 'מבנה המא"ז',
-        source: '💡 שאלת העשרה — סימונים על מא"ז',
-        question: 'מה משמעות הספרה "3" בתוך ריבוע המופיעה מתחת לכושר הניתוק [6000] על חזית המא"ז?',
+        sourceType: 'enrichment',
+        topic: 'מבנה המא"ז',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'מה משמעות "מנגנון שחרור חופשי" (Trip-Free) במא"ז?',
         options: [
-          'א. מא"ז תלת-פאזי (3 קטבים).',
-          'ב. דרגת הגבלת אנרגיה (Energy Limiting Class 3) — הגבלה גבוהה של אנרגיית הקצר (I²t) העוברת למוליכים.',
-          'ג. זמן הניתוק המרבי בשניות.',
-          'ד. אופיין מגנטי פי 3.'
+          'א. ניתן להדליק את המא"ז מרחוק.',
+          'ב. גם אם מחזיקים את ידית המא"ז בכוח במצב ON, המגעים ייפתחו אוטומטית בעת תקלה.',
+          'ג. הידית חוזרת למצב ON מעצמה לאחר שהתקלה חולפת.',
+          'ד. ניתן לפרק את המא"ז ללא כלים.'
         ],
         correct: 1,
-        explanation: 'Class 3 היא דרגת הגבלת האנרגיה הגבוהה ביותר במא"זים — המשמעות היא שהמא"ז מנתק את הקצר מהר מאוד ומקטין משמעותית את אנרגיית החום (I²t) שעוברת בכבל.'
+        explanation: 'מנגנון Trip-Free מבטיח בטיחות מלאה: גם אם מישהו מחזיק או נועל את הידית במצב ON, המנגנון הפנימי ינתק את המגעים בעת קצר או עומס יתר.'
       },
       {
         id: 34,
-        sourceType: 'extra',
-        category: 'מאמ"תים (MCCB)',
-        source: '💡 שאלת העשרה — כושר ניתוק במאמ"ת',
-        question: 'מה ההבדל בין Icu לבין Ics בנתוני מאמ"ת (MCCB)?',
+        sourceType: 'enrichment',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'מהו ההבדל המהותי בין מא"ז (MCB) לבין מפסק מגן / ממסר פחת (RCD)?',
         options: [
-          'א. Icu הוא כושר הניתוק המרבי המוחלט (לאחריו המפסק עלול לצאת משימוש); Ics הוא כושר הניתוק בשירות (לאחריו המפסק ממשיך לעבוד כרגיל).',
-          'ב. Icu מתייחס לזרם ישר ו-Ics לזרם חילופין.',
-          'ג. Ics תמיד גדול יותר מ-Icu.',
-          'ד. Icu הוא זרם עומס יתר ו-Ics הוא זרם קצר.'
+          'א. מא"ז מגן על מוליכים וציוד מפני עומס יתר וקצר; ממסר פחת מגן על בני אדם מפני התחשמלות וזרמי זליגה לאדמה.',
+          'ב. ממסר פחת מגן מפני קצר ומא"ז מגן מפני זליגה.',
+          'ג. מא"ז פועל רק בחד-פאזי וממסר פחת רק בתלת-פאזי.',
+          'ד. אין ביניהם הבדל תפקודי.'
         ],
         correct: 0,
-        explanation: 'Icu (Ultimate Breaking Capacity) הוא הזרם המרבי שהמאמ"ת מנתק בבטחה פעם אחת/פעמיים ללא סכנה, ואילו Ics (Service Breaking Capacity) הוא הזרם שלאחר ניתוקו המפסק נותר תקין להמשך עבודה.'
+        explanation: 'מא"ז מגן על התשתית והמוליכים מפני זרמי יתר וקצר, בעוד ממסר פחת מזהה הפרש זרמים זעיר (30mA) של זליגה לאדמה ומנתק במהירות להצלת חיי אדם.'
       },
       {
         id: 35,
-        sourceType: 'extra',
-        category: 'לולאת תקלה וחוק החשמל',
-        source: '💡 שאלת העשרה — בטיחות בחשמל',
-        question: 'מדוע מא"ז (MCB) אינו יכול להחליף ממסר פחת (RCD) כהגנה בפני התחשמלות במגע ישיר?',
+        sourceType: 'enrichment',
+        topic: 'חוק החשמל לולאת תקלה וסלקטיביות',
+        source: 'מקור: שאלת העשרה — תקן IEC / חוק החשמל',
+        question: 'מה הסכנה בהחלפת מא"ז C16A למא"ז D16A במעגל קיים מבלי לבדוק את עכבת לולאת התקלה?',
         options: [
-          'א. כי מא"ז פועל רק במתח תלת-פאזי.',
-          'ב. כי זרם זליגה קטלני דרך גוף האדם (כ-30mA) קטן בהרבה מהזרם הנקוב של המא"ז (למשל 16A), ולכן המא"ז כלל לא יזהה אותו ולא ינתק.',
-          'ג. כי למא"ז אין מנגנון מגנטי.',
-          'ד. כי מא"ז מנתק רק את מוליך האפס.'
+          'א. מא"ז D יקפוץ מהר מדי בזמן עבודה רגילה.',
+          'ב. מא"ז D דורש זרם קצר כפול לניתוק מיידי, ולכן עכבת לולאת התקלה הקיימת עלולה להיות גבוהה מדי והמא"ז לא ינתק בזמן הנדרש.',
+          'ג. מא"ז D אינו כולל הגנה תרמית.',
+          'ד. אין שום סכנה כל עוד הזרם הנקוב נשאר 16A.'
         ],
         correct: 1,
-        explanation: 'מא"ז מגן על המוליכים והציוד מפני עומס יתר וקצר (אמפרים ועשרות/מאות אמפרים), בעוד ממסר פחת מזהה זרם דלף זעיר של 30mA (0.03A) ומנתק תוך אלפיות שנייה להצלת חיי אדם.'
+        explanation: 'מא"ז C16A מנתק מגנטית עד 160A (10×In), ואילו D16A דורש עד 320A (20×In). לכן עכבת לולאת התקלה המותרת נחתכת בחצי, והמעגל עלול להישאר ללא הגנה תקינה בפני חשמול.'
       }
     ];
 
     const SOURCE_FILTERS = [
-      { id: 'bank', label: '📄 רק מהמאגרים (23 שאלות)', desc: 'שאלות מקוריות מהקבצים שלך לפי הסדר' },
-      { id: 'all', label: '📚 הכל: מאגרים + העשרה (35 שאלות)', desc: '23 שאלות המאגר ראשונות + 12 העשרה' },
-      { id: 'extra', label: '💡 רק שאלות העשרה (12 שאלות)', desc: 'העמקה באופיינים, מאמ"תים וסימונים' }
+      { id: 'bank', label: 'רק מהמאגרים (23 שאלות)', desc: 'כל 23 השאלות המקוריות מהקבצים לפי הסדר' },
+      { id: 'all', label: 'הכל: מאגרים + העשרה (35 שאלות)', desc: '23 שאלות המאגר ראשונות + 12 שאלות העשרה' },
+      { id: 'enrichment', label: 'רק שאלות העשרה (12 שאלות)', desc: 'העמקה באופיינים, מאמ"תים ותקנים' }
     ];
 
-    const CATEGORIES = [
+    const TOPICS = [
       'הכל',
-      'אופיינים B / C / D',
+      'אופיינים B/C/D',
       'מבנה המא"ז',
-      'מאמ"תים (MCCB) וכוונון',
-      'חוק החשמל, לולאת תקלה וסלקטיביות',
-      'שאלות מהקבצים בלבד'
+      'מאמ"תים וכיוונון',
+      'חוק החשמל לולאת תקלה וסלקטיביות'
     ];
 
     // =========================================================================
     // 3. MCB 8 PARTS DATA
     // =========================================================================
     const MCB_PARTS = [
-      { num: 1, label: 'מתג הפעלה (ידית מיתוג וחיווי מצב)' },
+      { num: 1, label: 'מתג הפעלה — להפסקה יזומה/הפעלה מחדש וחיווי מצב המא"ז' },
       { num: 2, label: 'מנגנון תפעול המגע הנע' },
-      { num: 3, label: 'מגעים (נייח ונע)' },
-      { num: 4, label: 'ברגים / הדקים להידוק מוליכי החיבור לחשמל' },
-      { num: 5, label: 'מנגנון דו-מתכת (הגנה תרמית)' },
-      { num: 6, label: 'בורג כוונון (מכוון ע"י היצרן בלבד)' },
-      { num: 7, label: 'אלקטרומגנט / סליל (הגנה מגנטית לניתוק מיידי)' },
+      { num: 3, label: 'מגעים — הזרם זורם כל עוד נוגעים זה בזה' },
+      { num: 4, label: 'ברגים להידוק מוליכי החיבור לחשמל (הדקים)' },
+      { num: 5, label: 'מנגנון דו-מתכת — הגנה תרמית בפני עומס יתר' },
+      { num: 6, label: 'בורג כוונון — לקביעה מדויקת של זרם העבודה במפעל' },
+      { num: 7, label: 'מנגנון אלקטרומגנט (סליל) — הגנה מגנטית לניתוק מיידי בקצר' },
       { num: 8, label: 'תא כיבוי קשת' }
     ];
 
     // =========================================================================
     // 4. APPLICATION STATE
     // =========================================================================
-    let activeSourceFilter = 'bank'; // DEFAULT: Authentic exam bank questions FIRST!
+    let activeSourceFilter = 'bank'; // DEFAULT: 23 exam bank questions first
+    let activeTopicFilter = 'הכל';
     let isShuffled = false;
     let isExamMode = false; // false = instant feedback, true = exam mode
     let activeQuestions = [];
     let currentIndex = 0;
-    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let userAnswers = {};
     let currentRenderedMediaHTML = '';
     let currentRenderedCaption = '';
+    let partsLabInitialized = false;
 
     // =========================================================================
     // 5. TAB SWITCHING
@@ -926,13 +1095,17 @@
       if (tab === 'quiz') {
         quizSec.classList.remove('hidden');
         partsSec.classList.add('hidden');
-        btnQuiz.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md';
-        btnParts.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white';
+        btnQuiz.className = 'flex-1 lg:flex-none px-4 py-2.5 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md';
+        btnParts.className = 'flex-1 lg:flex-none px-4 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white';
       } else {
         quizSec.classList.add('hidden');
         partsSec.classList.remove('hidden');
-        btnParts.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md';
-        btnQuiz.className = 'flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white';
+        btnParts.className = 'flex-1 lg:flex-none px-4 py-2.5 rounded-lg text-sm font-bold transition-all bg-sky-600 text-white shadow-md';
+        btnQuiz.className = 'flex-1 lg:flex-none px-4 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white';
+        // Always ensure Tab 2 is rendered and visible when opened
+        if (!partsLabInitialized) {
+          renderPartsLab();
+        }
       }
     }
 
@@ -948,9 +1121,12 @@
       return copy;
     }
 
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryPills');
-      container.innerHTML = '';
+    function getSourceFilteredQuestions() {
+      if (activeSourceFilter === 'bank') return QUESTIONS.filter(q => q.sourceType === 'bank');
+      if (activeSourceFilter === 'enrichment') return QUESTIONS.filter(q => q.sourceType === 'enrichment');
+      return QUESTIONS;
+    }
+
     function renderSourceFilters() {
       const container = document.getElementById('sourceFilterBar');
       container.innerHTML = '';
@@ -960,7 +1136,7 @@
         btn.onclick = () => selectSourceFilter(f.id);
         btn.className = isActive
           ? 'text-right p-3 rounded-xl border border-sky-400 bg-sky-600/25 text-white shadow-md shadow-sky-600/15 transition'
-          : 'text-right p-3 rounded-xl border border-slate-700/80 bg-slate-800/70 text-slate-300 hover:border-sky-500/60 hover:text-white transition';
+          : 'text-right p-3 rounded-xl border border-slate-700/80 bg-slate-800/60 text-slate-300 hover:border-sky-500/60 hover:text-white transition';
         btn.innerHTML = `
           <div class="text-xs sm:text-sm font-bold">${f.label}</div>
           <div class="text-[11px] ${isActive ? 'text-sky-200' : 'text-slate-400'} mt-0.5">${f.desc}</div>
@@ -969,9 +1145,37 @@
       });
     }
 
+    function renderTopicFilters() {
+      const container = document.getElementById('topicFilterBar');
+      container.innerHTML = '';
+      const basePool = getSourceFilteredQuestions();
+
+      TOPICS.forEach(topic => {
+        const count = topic === 'הכל'
+          ? basePool.length
+          : basePool.filter(q => q.topic === topic).length;
+        const isActive = topic === activeTopicFilter;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectTopicFilter(topic);
+        btn.className = isActive
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-sky-500/60 hover:text-white transition';
+        btn.textContent = `${topic} (${count})`;
+        container.appendChild(btn);
+      });
+    }
+
     function selectSourceFilter(filterId) {
       activeSourceFilter = filterId;
+      activeTopicFilter = 'הכל';
       renderSourceFilters();
+      renderTopicFilters();
+      buildQuestionSet();
+    }
+
+    function selectTopicFilter(topic) {
+      activeTopicFilter = topic;
+      renderTopicFilters();
       buildQuestionSet();
     }
 
@@ -987,11 +1191,11 @@
 
     function toggleExamMode() {
       isExamMode = !isExamMode;
-      document.getElementById('modeLabel').textContent = isExamMode ? 'מצב: מבחן (ציון בסוף)' : 'מצב: תרגול מיידי';
+      document.getElementById('modeLabel').textContent = isExamMode ? 'מצב: בחינה (ציון בסוף)' : 'מצב: תרגול מיידי';
       const btn = document.getElementById('btnMode');
       btn.className = isExamMode
         ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-500/60 bg-amber-950/50 text-amber-300 transition flex items-center gap-1.5'
-        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-600/50 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition flex items-center gap-1.5';
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/50 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 transition flex items-center gap-1.5';
       renderQuestion();
       updateStats();
     }
@@ -1000,18 +1204,25 @@
       if (customList) {
         activeQuestions = isShuffled ? shuffleArray(customList) : [...customList];
       } else {
-        let filtered = QUESTIONS;
-        if (activeSourceFilter === 'bank') {
-          filtered = QUESTIONS.filter(q => q.sourceType === 'bank');
-        } else if (activeSourceFilter === 'extra') {
-          filtered = QUESTIONS.filter(q => q.sourceType === 'extra');
+        let pool = getSourceFilteredQuestions();
+        if (activeTopicFilter !== 'הכל') {
+          pool = pool.filter(q => q.topic === activeTopicFilter);
         }
-        activeQuestions = isShuffled ? shuffleArray(filtered) : [...filtered];
+        activeQuestions = isShuffled ? shuffleArray(pool) : [...pool];
       }
 
       currentIndex = 0;
       userAnswers = {};
       document.getElementById('summaryCard').classList.add('hidden');
+
+      if (activeQuestions.length === 0) {
+        document.getElementById('quizCard').classList.add('hidden');
+        document.getElementById('statsBar').classList.add('hidden');
+        document.getElementById('emptyStateCard').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('emptyStateCard').classList.add('hidden');
       document.getElementById('quizCard').classList.remove('hidden');
       document.getElementById('statsBar').classList.remove('hidden');
       renderQuestion();
@@ -1032,7 +1243,6 @@
 
       document.getElementById('qCurrentNum').textContent = total ? currentIndex + 1 : 0;
       document.getElementById('qTotalNum').textContent = total;
-      document.getElementById('liveAnswered').textContent = answeredIds.length;
 
       const scoreContainer = document.getElementById('liveScoreContainer');
       if (isExamMode) {
@@ -1080,15 +1290,15 @@
       const q = activeQuestions[currentIndex];
       if (!q) return;
 
-      document.getElementById('qCategoryBadge').textContent = q.category;
+      document.getElementById('qCategoryBadge').textContent = q.topic;
       const sourceBadge = document.getElementById('qSourceBadge');
       sourceBadge.textContent = q.source;
       sourceBadge.className = q.sourceType === 'bank'
         ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
         : 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+
       document.getElementById('qText').textContent = `${currentIndex + 1}. ${q.question}`;
 
-      // Handle image
       const imgWrapper = document.getElementById('qImageWrapper');
       const imgContainer = document.getElementById('qImageContainer');
       const imgCaption = document.getElementById('qImageCaption');
@@ -1104,7 +1314,6 @@
         currentRenderedMediaHTML = '';
       }
 
-      // Render Options
       const optionsGrid = document.getElementById('optionsGrid');
       optionsGrid.innerHTML = '';
       const selected = userAnswers[q.id];
@@ -1119,17 +1328,14 @@
         if (!hasAnswered) {
           styleClass += 'bg-slate-800/70 border-slate-700/80 text-slate-100 hover:bg-slate-800 hover:border-sky-500/70 cursor-pointer';
         } else if (isExamMode) {
-          if (selected === idx) {
-            styleClass += 'bg-sky-900/50 border-sky-400 text-white ring-1 ring-sky-400';
-          } else {
-            styleClass += 'bg-slate-800/50 border-slate-700/60 text-slate-300 hover:border-slate-500';
-          }
+          styleClass += selected === idx
+            ? 'bg-sky-900/50 border-sky-400 text-white ring-1 ring-sky-400'
+            : 'bg-slate-800/50 border-slate-700/60 text-slate-300 hover:border-slate-500';
         } else {
-          // Instant feedback mode
           if (idx === q.correct) {
             styleClass += 'bg-emerald-950/70 border-emerald-500 text-emerald-100 ring-1 ring-emerald-500/50';
           } else if (idx === selected && selected !== q.correct) {
-            styleClass += 'bg-rose-950/70 border-rose-500 text-rose-100 ring-1 ring-rose-500/50';
+            styleClass += 'bg-red-950/70 border-red-500 text-red-100 ring-1 ring-red-500/50';
           } else {
             styleClass += 'bg-slate-900/60 border-slate-800 text-slate-500';
           }
@@ -1137,18 +1343,17 @@
 
         btn.className = styleClass;
 
-        const keyBadge = `<span class="w-7 h-7 rounded-lg bg-slate-950/70 border border-slate-700 flex items-center justify-center text-xs font-bold shrink-0 text-slate-300">${idx + 1}</span>`;
+        const keyBadge = `<span class="w-7 h-7 rounded-lg bg-[#0b1120] border border-slate-700 flex items-center justify-center text-xs font-bold shrink-0 text-slate-300">${idx + 1}</span>`;
         let statusIcon = '';
         if (hasAnswered && !isExamMode) {
           if (idx === q.correct) statusIcon = '<span class="mr-auto text-emerald-400 font-bold">✓</span>';
-          else if (idx === selected) statusIcon = '<span class="mr-auto text-rose-400 font-bold">✕</span>';
+          else if (idx === selected) statusIcon = '<span class="mr-auto text-red-400 font-bold">✕</span>';
         }
 
         btn.innerHTML = `${keyBadge}<span class="leading-snug">${optText}</span>${statusIcon}`;
         optionsGrid.appendChild(btn);
       });
 
-      // Explanation box
       const expBox = document.getElementById('explanationBox');
       const expTitle = document.getElementById('explanationTitle');
       const expText = document.getElementById('explanationText');
@@ -1158,23 +1363,18 @@
         expBox.classList.remove('hidden');
         expBox.className = isCorrect
           ? 'rounded-xl p-4 border text-sm leading-relaxed fade-in bg-emerald-950/40 border-emerald-500/40'
-          : 'rounded-xl p-4 border text-sm leading-relaxed fade-in bg-rose-950/40 border-rose-500/40';
+          : 'rounded-xl p-4 border text-sm leading-relaxed fade-in bg-red-950/40 border-red-500/40';
         expTitle.innerHTML = isCorrect
           ? '<span class="text-emerald-400">✅ תשובה נכונה! הסבר מקצועי:</span>'
-          : '<span class="text-rose-400">❌ תשובה שגויה. הסבר מקצועי:</span>';
+          : '<span class="text-red-400">❌ תשובה שגויה. הסבר מקצועי:</span>';
         expText.textContent = q.explanation;
       } else {
         expBox.classList.add('hidden');
       }
 
-      // Navigation buttons state
       document.getElementById('btnPrev').disabled = currentIndex === 0;
-      const btnNext = document.getElementById('btnNext');
-      if (currentIndex === activeQuestions.length - 1) {
-        btnNext.textContent = 'סיים והצג ציון 🏁';
-      } else {
-        btnNext.textContent = 'שאלה הבאה ←';
-      }
+      document.getElementById('btnNext').textContent =
+        currentIndex === activeQuestions.length - 1 ? 'סיים והצג ציון 🏁' : 'שאלה הבאה ←';
 
       updateStats();
     }
@@ -1182,7 +1382,6 @@
     function selectAnswer(optionIdx) {
       const q = activeQuestions[currentIndex];
       if (!q) return;
-      // In instant mode, lock after first choice
       if (!isExamMode && userAnswers[q.id] !== undefined) return;
       userAnswers[q.id] = optionIdx;
       renderQuestion();
@@ -1213,11 +1412,8 @@
       const wrongList = [];
 
       activeQuestions.forEach(q => {
-        if (userAnswers[q.id] === q.correct) {
-          correct++;
-        } else {
-          wrongList.push(q);
-        }
+        if (userAnswers[q.id] === q.correct) correct++;
+        else wrongList.push(q);
       });
 
       const total = activeQuestions.length;
@@ -1227,8 +1423,8 @@
       document.getElementById('summaryCorrect').textContent = correct;
       document.getElementById('summaryWrong').textContent = wrongList.length;
 
-      const emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👏' : pct >= 55 ? '⚡' : '📚';
-      document.getElementById('summaryEmoji').textContent = emoji;
+      document.getElementById('summaryEmoji').textContent =
+        pct >= 90 ? '🏆' : pct >= 70 ? '👏' : pct >= 55 ? '⚡' : '📚';
       document.getElementById('summarySubtitle').textContent =
         pct >= 85
           ? 'שליטה מצוינת בחומר! אתה מוכן לבחינה במתקני חשמל.'
@@ -1244,9 +1440,9 @@
         retryBtn.classList.remove('hidden');
         reviewContainer.classList.remove('hidden');
         reviewListEl.innerHTML = wrongList.map((q, i) => `
-          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
+          <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
             <div class="font-bold text-white">${i + 1}. ${q.question}</div>
-            <div class="text-rose-400">התשובה שלך: ${userAnswers[q.id] !== undefined ? q.options[userAnswers[q.id]] : 'לא נענה'}</div>
+            <div class="text-red-400">התשובה שלך: ${userAnswers[q.id] !== undefined ? q.options[userAnswers[q.id]] : 'לא נענה'}</div>
             <div class="text-emerald-400 font-semibold">התשובה הנכונה: ${q.options[q.correct]}</div>
             <div class="text-slate-400 text-xs pt-1 border-t border-slate-800">${q.explanation}</div>
           </div>
@@ -1259,17 +1455,14 @@
 
     function retryWrongOnly() {
       const wrongList = activeQuestions.filter(q => userAnswers[q.id] !== q.correct);
-      if (wrongList.length > 0) {
-        buildQuestionSet(wrongList);
-      }
+      if (wrongList.length > 0) buildQuestionSet(wrongList);
     }
 
     // =========================================================================
-    // 7. TAB 2: MCB 8 PARTS INTERACTIVE EXERCISE
+    // 7. TAB 2: MCB 8 PARTS INTERACTIVE LAB
     // =========================================================================
-    let shuffledPartLabels = [];
-
-    function initPartsExercise() {
+    function renderPartsLab() {
+      partsLabInitialized = true;
       renderMediaWithFallback(
         document.getElementById('partsImageContainer'),
         'images/mcb_parts.png',
@@ -1280,34 +1473,36 @@
     }
 
     function resetPartsExercise() {
-      shuffledPartLabels = shuffleArray(MCB_PARTS.map(p => p.label));
+      const shuffledLabels = shuffleArray(MCB_PARTS.map(p => p.label));
       const container = document.getElementById('partsRowsContainer');
       container.innerHTML = '';
-
       document.getElementById('partsScoreBadge').classList.add('hidden');
 
       MCB_PARTS.forEach(part => {
         const row = document.createElement('div');
         row.id = `partRow_${part.num}`;
-        row.className = 'flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 transition';
+        row.className = 'p-3.5 rounded-xl bg-[#0b1120] border border-slate-800 transition space-y-2';
 
         const optionsHTML = [
           `<option value="">— בחר את שם החלק המתאים למספר ${part.num} —</option>`,
-          ...shuffledPartLabels.map(lbl => `<option value="${lbl.replace(/"/g, '&quot;')}">${lbl}</option>`)
+          ...shuffledLabels.map(lbl => `<option value="${lbl.replace(/"/g, '&quot;')}">${lbl}</option>`)
         ].join('');
 
         row.innerHTML = `
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span class="w-9 h-9 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 font-extrabold flex items-center justify-center">
-              ${part.num}
-            </span>
-            <span class="text-xs font-bold text-slate-400 sm:hidden">חלק מספר ${part.num}</span>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="w-9 h-9 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 font-extrabold flex items-center justify-center">
+                ${part.num}
+              </span>
+              <span class="text-xs font-bold text-slate-400 sm:hidden">מספר ${part.num}</span>
+            </div>
+            <select id="partSelect_${part.num}"
+              class="flex-1 bg-[#111827] border border-slate-700 text-slate-100 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-500 transition">
+              ${optionsHTML}
+            </select>
+            <span id="partStatus_${part.num}" class="text-sm font-bold shrink-0 w-6 text-center"></span>
           </div>
-          <select id="partSelect_${part.num}"
-            class="flex-1 bg-slate-900 border border-slate-700 text-slate-100 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-500 transition">
-            ${optionsHTML}
-          </select>
-          <span id="partStatus_${part.num}" class="text-sm font-bold shrink-0 w-6 text-center"></span>
+          <div id="partHint_${part.num}" class="hidden text-xs text-emerald-300 bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-3 py-1.5"></div>
         `;
         container.appendChild(row);
       });
@@ -1319,14 +1514,18 @@
         const select = document.getElementById(`partSelect_${part.num}`);
         const row = document.getElementById(`partRow_${part.num}`);
         const status = document.getElementById(`partStatus_${part.num}`);
+        const hint = document.getElementById(`partHint_${part.num}`);
 
         if (select.value === part.label) {
           score++;
-          row.className = 'flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/60 transition';
+          row.className = 'p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-500/60 transition space-y-2';
           status.innerHTML = '<span class="text-emerald-400">✓</span>';
+          hint.classList.add('hidden');
         } else {
-          row.className = 'flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl bg-rose-950/40 border border-rose-500/60 transition';
-          status.innerHTML = '<span class="text-rose-400">✕</span>';
+          row.className = 'p-3.5 rounded-xl bg-red-950/35 border border-red-500/60 transition space-y-2';
+          status.innerHTML = '<span class="text-red-400">✕</span>';
+          hint.textContent = `תשובה נכונה לחלק ${part.num}: ${part.label}`;
+          hint.classList.remove('hidden');
         }
       });
 
@@ -1336,6 +1535,25 @@
       badge.className = score === 8
         ? 'px-4 py-2 rounded-xl font-extrabold text-sm border bg-emerald-950/60 border-emerald-500 text-emerald-300'
         : 'px-4 py-2 rounded-xl font-extrabold text-sm border bg-amber-950/60 border-amber-500 text-amber-300';
+    }
+
+    function showFullPartsSolution() {
+      MCB_PARTS.forEach(part => {
+        const select = document.getElementById(`partSelect_${part.num}`);
+        const row = document.getElementById(`partRow_${part.num}`);
+        const status = document.getElementById(`partStatus_${part.num}`);
+        const hint = document.getElementById(`partHint_${part.num}`);
+
+        select.value = part.label;
+        row.className = 'p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/50 transition space-y-2';
+        status.innerHTML = '<span class="text-emerald-400">✓</span>';
+        hint.classList.add('hidden');
+      });
+
+      const badge = document.getElementById('partsScoreBadge');
+      badge.classList.remove('hidden');
+      badge.textContent = 'הוצג פתרון מלא (8 מתוך 8)';
+      badge.className = 'px-4 py-2 rounded-xl font-extrabold text-sm border bg-sky-950/60 border-sky-500 text-sky-300';
     }
 
     // =========================================================================
@@ -1360,7 +1578,7 @@
     }
 
     // =========================================================================
-    // 9. KEYBOARD SUPPORT (1-4 to answer, Arrows to navigate, Esc to close modal)
+    // 9. KEYBOARD SHORTCUTS
     // =========================================================================
     document.addEventListener('keydown', (e) => {
       const modal = document.getElementById('imageModal');
@@ -1369,7 +1587,6 @@
         return;
       }
 
-      // Only trigger shortcuts when Quiz tab is active and Summary is hidden
       const quizVisible = !document.getElementById('sectionQuiz').classList.contains('hidden');
       const summaryHidden = document.getElementById('summaryCard').classList.contains('hidden');
       if (!quizVisible || !summaryHidden) return;
@@ -1386,10 +1603,11 @@
     // =========================================================================
     // 10. INITIALIZATION
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       renderSourceFilters();
+      renderTopicFilters();
       buildQuestionSet();
-      initPartsExercise();
+      renderPartsLab();
     });
   </script>
 </body>
